@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CommerceNet mobile — démo interactive</title>
+<style>
+:root{--bg:#F7F8FC;--surface:#FFFFFF;--ink:#101828;--muted:#667085;--line:#E4E7EC;--primary:#3341D9;--soft:#EEF0FF;--on-soft:#3341D9;--on-primary:#FFFFFF;--danger:#B42318;--on-danger:#FFFFFF;--shadow:0 22px 60px rgba(16,24,40,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#E9ECF5;color:var(--ink)}
+body{display:flex;justify-content:center;align-items:center;padding:24px}
+.phone{width:390px;height:844px;max-height:calc(100vh - 48px);background:var(--bg);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow);border:1px solid rgba(16,24,40,.08)}
+@media(max-width:520px){body{padding:0;background:var(--bg)}.phone{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0;box-shadow:none}}
+.top{height:92px;flex:0 0 auto;display:flex;align-items:flex-end;padding:0 18px 12px;gap:12px;background:var(--bg);position:relative}
+.status{position:absolute;top:10px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1px}
+.status-icons{display:flex;align-items:center;gap:6px}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--primary);display:grid;place-items:center;flex:0 0 auto}
+.logo svg{width:18px;height:18px;stroke:var(--on-primary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top h1{font-size:19px;line-height:1;margin:0;font-weight:750;letter-spacing:-.3px;flex:1}
+.icon-btn{border:0;background:transparent;color:var(--ink);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;position:relative}
+.icon-btn:active{background:var(--soft)}
+.icon-btn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:5px;right:5px;min-width:18px;height:18px;border-radius:9px;background:var(--danger);color:var(--on-danger);font-size:10px;font-weight:750;display:grid;place-items:center;padding:0 4px}
+main{flex:1;min-height:0;overflow:auto;padding:8px 16px 28px;scrollbar-width:thin}
+.screen{display:none}.screen.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.row{display:flex;align-items:center}.between{justify-content:space-between}.gap8{gap:8px}.gap12{gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--on-soft);flex:0 0 auto}
+.avatar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.org{font-size:15px;font-weight:700}.meta{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:5px}
+.verified{width:14px;height:14px;border-radius:50%;background:var(--primary);display:inline-grid;place-items:center}
+.verified svg{width:10px;height:10px;stroke:var(--on-primary);fill:none;stroke-width:2.2}
+.product-visual{margin-top:14px;height:194px;border-radius:14px;background:linear-gradient(135deg,#F7EAD8,#DFC3A3);position:relative;overflow:hidden}
+.product-visual.dark{background:linear-gradient(135deg,#574635,#B69570)}
+.jar{position:absolute;border-radius:18px;border:2px solid #B88F61;background:#F4D8B2;box-shadow:0 12px 18px rgba(60,35,10,.12)}
+.jar.one{width:82px;height:112px;left:80px;bottom:22px}.jar.two{width:66px;height:78px;left:182px;bottom:22px;background:#EBD1AE}
+.lid{position:absolute;height:13px;border-radius:6px;background:#A97545;top:-8px;left:10px;right:10px}
+.label{position:absolute;left:12px;right:12px;top:38px;bottom:20px;background:#FFF7EA;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5D452E;font-size:8px;font-weight:750;text-align:center}.label small{font-weight:400;font-size:7px;color:#7A5C3F;margin-top:3px}
+.product-visual.two{background:linear-gradient(135deg,#E7EFE4,#B9CEB7);height:90px;margin-top:12px}
+.post-text{font-size:14.5px;line-height:1.42;margin:12px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:var(--soft);color:var(--on-soft);border-radius:99px;padding:6px 11px;font-size:11px;font-weight:650}
+.divider{height:1px;background:var(--line);margin:12px 0 7px}
+.actions{display:flex;align-items:center;gap:2px}.actions .grow{flex:1;display:flex;flex-wrap:wrap;gap:2px}
+.act{border:0;background:transparent;color:var(--muted);min-width:44px;min-height:44px;padding:0 8px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:500 12.5px inherit;cursor:pointer}.act:active{background:var(--soft)}.act svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.act.liked{color:var(--primary)}.act.liked svg{fill:currentColor}.act.saved svg{fill:currentColor}
+.searchbar{display:flex;gap:8px;margin-bottom:4px}.field{flex:1;min-width:0;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0 14px;font:14px inherit;outline:none}.field:focus{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
+.btn{border:0;border-radius:14px;background:var(--primary);color:var(--on-primary);font:700 13.5px inherit;padding:0 16px;height:50px;cursor:pointer;white-space:nowrap}.btn:active{filter:brightness(.94)}.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.6px;margin:18px 4px 8px;text-transform:uppercase}
+.list-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.list-row{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:58px;cursor:pointer;border:0;background:transparent;color:var(--ink);width:100%;text-align:left;font:inherit}.list-row:active{background:var(--soft)}.list-row+.list-row{border-top:1px solid var(--line)}
+.list-row .avatar{width:32px;height:32px}.list-row .avatar svg{width:17px;height:17px}.list-title{font-size:13.5px;font-weight:650}.list-sub{font-size:11.5px;color:var(--muted);margin-top:2px}.chev{margin-left:auto;color:var(--muted);font-size:18px;line-height:1}
+.profile-card{display:flex;align-items:center;gap:14px}.profile-card .avatar{width:56px;height:56px}.profile-card .avatar svg{width:28px;height:28px}.profile-name{font-size:17px;font-weight:750}.profile-line{font-size:12.5px;color:var(--muted);margin-top:4px}
+.logout{width:100%;height:50px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:650 14px inherit;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;cursor:pointer}
+nav{height:70px;flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 11px inherit;cursor:pointer}.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:var(--primary);font-weight:700}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 26px;color:var(--muted)}.empty .avatar{width:64px;height:64px;border-radius:20px;margin-bottom:16px}.empty h2{color:var(--ink);font-size:18px;margin:0 0 6px}.empty p{font-size:14px;line-height:1.4;margin:0}
+.toast{position:absolute;left:20px;right:20px;bottom:82px;background:#101828;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;text-align:center;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:none}
+body.dark{--bg:#0B0D14;--surface:#14161F;--ink:#F2F4F7;--muted:#98A2B3;--line:#2D3345;--primary:#A9B4FF;--soft:#1E2340;--on-soft:#DDE2FF;--on-primary:#0B0D14;--danger:#FDA29B;--on-danger:#450A0A}
+body.dark{background:#07080D}
+@media(prefers-color-scheme:dark){body:not(.light){--bg:#0B0D14;--surface:#14161F;--ink:#F2F4F7;--muted:#98A2B3;--line:#2D3345;--primary:#A9B4FF;--soft:#1E2340;--on-soft:#DDE2FF;--on-primary:#0B0D14;--danger:#FDA29B;--on-danger:#450A0A}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="top">
+    <div class="status"><span>20:35</span><span class="status-icons">●●● <span style="display:inline-block;width:22px;height:10px;border:1.5px solid currentColor;border-radius:3px"></span></span></div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/><path d="M3 20h18"/></svg></div>
+    <h1 id="title">Le fil</h1>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Clair / sombre"><svg viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 1 1 8.5 4 6.5 6.5 0 0 0 20 15.5z"/></svg></button>
+    <button class="icon-btn" aria-label="Notifications" onclick="toast('3 notifications non lues')"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l3 3H3z"/><path d="M10 20a2.5 2.5 0 0 0 4 0"/></svg><span class="badge">3</span></button>
+  </header>
+  <main id="main">
+    <section class="screen active" id="feed">
+      <article class="card" data-post="1">
+        <div class="row gap12"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/></svg></div><div><div class="org">Maison Léa</div><div class="meta">Produit <span class="verified"><svg viewBox="0 0 12 12"><path d="M2.5 6l2.2 2.2L9.5 3.5"/></svg></span></div></div></div>
+        <div class="product-visual"><div class="jar one"><div class="lid"></div><div class="label">MAISON LÉA<small>cire d’abeille</small></div></div><div class="jar two"><div class="lid"></div><div class="label">COFFRET<small>hiver</small></div></div></div>
+        <p class="post-text">Bougies coulées à la main, cire d’abeille et parfums d’hiver. Le coffret réunit trois parfums pour la maison.</p>
+        <div class="pills"><span class="pill">Bougie d’abeille</span><span class="pill">Coffret hiver</span></div>
+        <div class="divider"></div>
+        <div class="actions"><div class="grow"><button class="act like" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.6C19 15.6 12 20 12 20z"/></svg><span>24</span></button><button class="act" onclick="toast('Commentaire ajouté (démo)')"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg><span>5</span></button><button class="act" onclick="sharePost(this)"><svg viewBox="0 0 24 24"><path d="M12 3l8 8-8 8v-5H4V8h8z"/></svg><span>2</span></button></div><button class="act save" aria-label="Enregistrer" onclick="this.classList.toggle('saved');toast(this.classList.contains('saved')?'Enregistré dans vos favoris':'Retiré des favoris')"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button><button class="act" aria-label="Signaler" onclick="toast('Signalement envoyé à la modération')"><svg viewBox="0 0 24 24"><path d="M6 21V4m0 0h11l-2 4 2 4H6"/></svg></button></div>
+      </article>
+      <article class="card" data-post="2">
+        <div class="row gap12"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/></svg></div><div><div class="org">Atelier Nord</div><div class="meta">Nouveauté</div></div></div>
+        <div class="product-visual two"></div>
+        <p class="post-text">Savons surgras au lait d’avoine, fabriqués en petites séries à Lille.</p>
+      </article>
+    </section>
+    <section class="screen" id="search">
+      <div class="searchbar"><input class="field" id="q" placeholder="Rechercher un produit" aria-label="Rechercher"><button class="btn" id="searchBtn">Chercher</button></div>
+      <div id="searchError" style="display:none;color:var(--danger);font-size:13px;padding:4px 4px 0">Saisissez au moins 2 caractères</div>
+      <div id="results"></div>
+    </section>
+    <section class="screen" id="publish">
+      <div class="card"><h2 style="font-size:18px;margin:0 0 8px">Publier une nouveauté</h2><p style="font-size:14px;color:var(--muted);line-height:1.45;margin:0 0 16px">Partagez un produit, une offre ou une animation avec votre réseau.</p><textarea class="field" style="height:110px;padding:14px;width:100%;resize:none" placeholder="Que voulez-vous partager ?"></textarea><button class="btn" style="width:100%;margin-top:12px" onclick="toast('Publication ajoutée (démo)')">Publier</button></div>
+    </section>
+    <section class="screen" id="network">
+      <div class="card"><div class="org">Réseau</div><p style="font-size:14px;color:var(--muted);line-height:1.45;margin:8px 0 0">Retrouvez vos contacts commerçants et vos échanges.</p></div>
+      <div class="empty"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg></div><h2>Vos messages</h2><p>Une question, un devis, une commande : échangez directement avec votre réseau.</p></div>
+    </section>
+    <section class="screen" id="profile">
+      <div class="card profile-card"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/><path d="M3 20h18"/></svg></div><div><div class="profile-name">Ma vitrine</div><div class="profile-line">bonjour@maisonlea.fr</div><div class="profile-line">Notifications non lues : 3</div></div></div>
+      <div class="eyebrow">Gestion</div>
+      <div class="list-card">
+        <button class="list-row" onclick="openDetail('Notifications','Messages et alertes de votre activité')"><span class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/></svg></span><span><span class="list-title">Notifications</span><br><span class="list-sub">Messages et alertes de votre activité</span></span><span class="chev">›</span></button>
+        <button class="list-row" onclick="openDetail('Commandes','Suivre, confirmer et expédier les commandes')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M8 7l4 5 4-5"/></svg></span><span><span class="list-title">Commandes</span><br><span class="list-sub">Suivre, confirmer et expédier les commandes</span></span><span class="chev">›</span></button>
+        <button class="list-row" onclick="openDetail('Devis','Consulter et répondre aux demandes de devis')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span><span class="list-title">Devis</span><br><span class="list-sub">Consulter et répondre aux demandes de devis</span></span><span class="chev">›</span></button>
+        <button class="list-row" onclick="openDetail('Documents','Factures, avoirs et bons de livraison')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6"/></svg></span><span><span class="list-title">Documents</span><br><span class="list-sub">Factures, avoirs et bons de livraison</span></span><span class="chev">›</span></button>
+        <button class="list-row" onclick="openDetail('Pilotage','Chiffre d’affaires, stocks et audience')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V4M19 19v-7"/></svg></span><span><span class="list-title">Pilotage</span><br><span class="list-sub">Chiffre d’affaires, stocks et audience</span></span><span class="chev">›</span></button>
+        <button class="list-row" onclick="openDetail('Abonnement','Offres, factures et utilisation')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 11h18"/></svg></span><span><span class="list-title">Abonnement</span><br><span class="list-sub">Offres, factures et utilisation</span></span><span class="chev">›</span></button>
+      </div>
+      <button class="logout" onclick="toast('Déconnexion (démo)')">← Se déconnecter</button>
+      <div id="detail" style="display:none;margin-top:16px" class="card"></div>
+    </section>
+  </main>
+  <nav aria-label="Navigation principale">
+    <button class="nav-item active" data-tab="feed"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-7h6v7"/></svg>Le fil</button>
+    <button class="nav-item" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>Découvrir</button>
+    <button class="nav-item" data-tab="publish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Publier</button>
+    <button class="nav-item" data-tab="network"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg>Réseau</button>
+    <button class="nav-item" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10H4z"/><path d="M9 20v-6h6v6"/></svg>Ma vitrine</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+const titles={feed:'Le fil',search:'Découvrir',publish:'Publier',network:'Réseau',profile:'Ma vitrine'};
+const searchData=[
+ {s:'Produits',items:[{icon:'box',title:'Savon surgras lait d’avoine',sub:'Atelier Nord'},{icon:'box',title:'Bougie cire d’abeille',sub:'Maison Léa'}]},
+ {s:'Boutiques',items:[{icon:'store',title:'Atelier Nord',sub:'Lille'},{icon:'store',title:'Maison Léa',sub:'Nantes'}]},
+ {s:'Organisations',items:[{icon:'store',title:'Maison Léa ✓',sub:'Organisation vérifiée'},{icon:'store',title:'Atelier Nord',sub:'Organisation'}]}
+];
+const icons={box:'<path d="M4 8l8-4 8 4v10l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v10"/>',store:'<path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/><path d="M3 20h18"/>'};
+function renderSearch(list){
+ const root=document.getElementById('results');
+ if(!list.length){root.innerHTML='<div class="empty"><div class="avatar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div><h2>Aucun résultat</h2><p>Essayez un autre mot-clé.</p></div>';return;}
+ root.innerHTML=list.map(sec=>'<div class="eyebrow">'+sec.s+'</div><div class="list-card">'+sec.items.map(it=>'<div class="list-row"><span class="avatar"><svg viewBox="0 0 24 24">'+icons[it.icon]+'</svg></span><span><span class="list-title">'+it.title+'</span><br><span class="list-sub">'+it.sub+'</span></span><span class="chev">›</span></div>').join('')+'</div>').join('');
+}
+renderSearch(searchData);
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const tab=btn.dataset.tab;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===tab));
+ document.getElementById('title').textContent=titles[tab];document.getElementById('main').scrollTop=0;
+}));
+document.getElementById('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');document.body.classList.toggle('light',!document.body.classList.contains('dark'));});
+let toastTimer; function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+function toggleLike(btn){btn.classList.toggle('liked');const s=btn.querySelector('span');const n=Number(s.textContent);s.textContent=String(btn.classList.contains('liked')?n+1:Math.max(0,n-1));toast(btn.classList.contains('liked')?'Réaction envoyée':'Réaction retirée');}
+function sharePost(btn){const s=btn.querySelector('span');s.textContent=String(Number(s.textContent)+1);toast('Publication partagée');}
+document.getElementById('searchBtn').addEventListener('click',dofilter);document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')dofilter();});
+function dofilter(){const q=document.getElementById('q').value.trim().toLowerCase();const err=document.getElementById('searchError');if(q.length<2){err.style.display='block';return;}err.style.display='none';const list=searchData.map(sec=>({s:sec.s,items:sec.items.filter(it=>(it.title+' '+it.sub).toLowerCase().includes(q))})).filter(sec=>sec.items.length);renderSearch(list.length?list:searchData);}
+function openDetail(title,sub){const d=document.getElementById('detail');d.style.display='block';d.innerHTML='<div class="org">'+title+'</div><p style="font-size:14px;color:var(--muted);line-height:1.45;margin:8px 0 0">'+sub+'</p><p style="font-size:14px;line-height:1.45;margin:10px 0 0">Écran de démonstration : les données sont locales sur cet appareil.</p>';d.scrollIntoView({behavior:'smooth',block:'center'});}
+</script>
+</body>
+</html>

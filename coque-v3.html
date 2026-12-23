@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceNet — Coque v3 (aperçu interactif)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#14172B;--paper:#F4F5F9;--line:#E3E5EE;--brand:#3341D9;
+--n-0:#FFFFFF;--n-25:#F8F9FC;--n-50:#EEF0F6;--n-100:#E3E5EE;--n-200:#CFD2E0;--n-300:#A8ACC0;--n-400:#71768C;--n-500:#565B70;--n-600:#3C4157;--n-700:#2A2E42;--n-800:#1B1F33;--n-900:#14172B;
+--brand-50:#E8EAFB;--brand-100:#D5D9F8;--brand-500:#3341D9;--brand-600:#2A36B8;--brand-900:#1F2790;
+--success:#1B7A43;--success-soft:#E6F2EA;--warning:#8A5200;--warning-soft:#FBF0DF;--danger:#A82A22;--danger-soft:#FAE9E7;--info:#1B5DA8;--info-soft:#E7EFF9;
+--bg:var(--paper);--surface:var(--n-0);--text:var(--ink);--text-secondary:var(--n-600);--text-muted:var(--n-400);--border:var(--line);
+--accent:var(--brand);--accent-hover:var(--brand-600);--accent-press:var(--brand-900);--accent-soft:var(--brand-50);
+--font-sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--radius-pill:999px;
+--shadow-1:0 1px 2px rgba(20,23,43,.06),0 1px 1px rgba(20,23,43,.04);
+--shadow-2:0 6px 20px rgba(20,23,43,.10);
+--focus-ring:0 0 0 3px rgba(51,65,217,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font-sans);background:var(--n-50);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:where(a,button):focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+[hidden]{display:none !important}
+
+.app{min-height:100vh}
+@media (min-width:720px){.app{display:grid;grid-template-columns:240px minmax(0,1fr)}}
+
+/* Barre latérale bureau */
+.sidebar{display:none}
+@media (min-width:720px){
+.sidebar{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 12px 16px}
+}
+.brand{display:inline-flex;align-items:center;gap:10px;padding:4px 10px;border-radius:var(--radius)}
+.brand-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:var(--radius);background:var(--accent);color:#fff;font-weight:700;font-size:15px;line-height:1}
+.brand-name{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink)}
+.main-nav{margin-top:12px;display:flex;flex:1;flex-direction:column}
+.nav-group{padding-top:12px}
+.nav-title{margin:0;padding:0 10px 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--n-400)}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-link{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--n-700)}
+.nav-link:hover{background:var(--n-50);color:var(--ink)}
+.nav-link[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav-link svg{width:18px;height:18px;flex:none}
+.sidebar-foot{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+.logout{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;padding:0 10px;border:0;background:none;border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--n-700)}
+.logout:hover{background:var(--n-50);color:var(--ink)}
+.logout svg{width:18px;height:18px;flex:none}
+
+/* En-tête mobile */
+.topbar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+@media (min-width:720px){.topbar{display:none}}
+.menu-btn{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:var(--radius);color:var(--ink)}
+.menu-btn:hover{background:var(--n-50)}
+.menu-btn svg{width:20px;height:20px}
+
+/* Tiroir mobile */
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5)}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:50;display:flex;flex-direction:column;width:280px;max-width:85vw;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:8px 12px 16px;box-shadow:var(--shadow-2)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-left:10px}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:var(--radius);color:var(--n-600)}
+.icon-btn:hover{background:var(--n-50)}
+.icon-btn svg{width:20px;height:20px}
+.drawer .main-nav{margin-top:4px}
+
+/* Contenu */
+main{min-width:0}
+.content{margin:0 auto;width:100%;max-width:1120px;padding:24px 20px}
+@media (min-width:960px){.content{padding:32px 40px}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.sub{margin:6px 0 0;font-size:13px;color:var(--n-500)}
+.btn-primary{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font-size:13px;font-weight:600}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:active{background:var(--accent-press)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tab{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface);color:var(--n-600);font-size:13px;font-weight:500}
+.tab:hover{border-color:var(--n-200);color:var(--ink)}
+.tab[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:600}
+.card{margin-top:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden}
+.card-head{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--text-muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 20px;border-top:1px solid var(--n-50);font-size:13px}
+.row:hover{background:var(--n-25)}
+.row-main{display:flex;align-items:center;gap:22px;flex-wrap:wrap;min-width:0}
+.num{font-weight:600}
+.dim{color:var(--n-600)}
+.muted{color:var(--n-500)}
+.row-end{display:flex;align-items:center;gap:24px;white-space:nowrap}
+.amount{font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;justify-content:center;min-width:86px;padding:4px 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:600}
+.badge.info{background:var(--info-soft);color:var(--info)}
+.badge.success{background:var(--success-soft);color:var(--success)}
+.badge.warning{background:var(--warning-soft);color:var(--warning)}
+@media (max-width:719px){
+.card-head{display:none}
+.row{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px}
+.row-main{flex-direction:column;align-items:flex-start;gap:4px}
+.row-end{width:100%;justify-content:space-between;gap:12px}
+.tabs{margin-top:16px}
+}
+.empty{margin-top:16px;padding:32px 24px;border:1px dashed var(--n-200);border-radius:var(--radius-lg);background:var(--surface);color:var(--n-500);font-size:13px}
+.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.note{display:inline-block;margin-top:20px;padding:5px 12px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);font-size:11px;font-weight:600;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#/documents"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CommerceNet</span></a>
+    <nav class="main-nav" aria-label="Navigation principale" id="nav-desktop"></nav>
+    <div class="sidebar-foot">
+      <button type="button" class="logout" id="logout-desktop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>Déconnexion</button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="app-drawer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="#/documents"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CommerceNet</span></a>
+  </header>
+
+  <div class="overlay" id="overlay" aria-hidden="true" hidden></div>
+
+  <div class="drawer" id="app-drawer" role="dialog" aria-modal="true" aria-label="Navigation" hidden>
+    <div class="drawer-head">
+      <a class="brand" href="#/documents"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CommerceNet</span></a>
+      <button type="button" class="icon-btn" id="close-btn" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="main-nav" aria-label="Navigation principale" id="nav-drawer"></nav>
+  </div>
+
+  <main id="main">
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var GROUPS = [
+    {title:'Vendre', items:[
+      {href:'/orders', label:'Commandes', icon:'M6 3h12v18l-3-2-3 2-3-2-3 2z'},
+      {href:'/quotes', label:'Devis', icon:'M8 4h8l4 4v12H8zM8 4v4h8'},
+      {href:'/documents', label:'Documents', icon:'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2'},
+      {href:'/dashboard', label:'Ma boutique', icon:'M4 9l2-5h12l2 5v2a3 3 0 0 1-4 0 3 3 0 0 1-4 0 3 3 0 0 1-4 0 3 3 0 0 1-4 0zM5 13v7h14v-7'},
+      {href:'/promotions', label:'Promotions', icon:'M4 12l8-8 8 8M6 10v9h12v-9M10 19v-5h4v5'}
+    ]},
+    {title:'Acheter', items:[
+      {href:'/explore', label:'Explorer', icon:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l4 4'},
+      {href:'/network', label:'Réseau', icon:'M8 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM11 12h3'},
+      {href:'/reviews', label:'Avis', icon:'M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8 9.5 9z'},
+      {href:'/disputes', label:'Litiges', icon:'M12 4l9 16H3zM12 10v4M12 17h.01'}
+    ]},
+    {title:'Piloter', items:[
+      {href:'/', label:'Accueil', icon:'M4 11l8-7 8 7M6 10v9h12v-9'},
+      {href:'/analytics', label:'Pilotage', icon:'M5 20V10M12 20V4M19 20v-7'},
+      {href:'/ai', label:'Assistant IA', icon:'M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z'},
+      {href:'/connectors', label:'Connecteurs', icon:'M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4'},
+      {href:'/developers', label:'Développeurs', icon:'M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12'}
+    ]},
+    {title:'Compte', items:[
+      {href:'/account', label:'Mon compte', icon:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 20a7 7 0 0 1 14 0'},
+      {href:'/billing', label:'Abonnement', icon:'M3 7h18v11H3zM3 11h18M7 15h4'},
+      {href:'/moderation', label:'Modération', icon:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'}
+    ]},
+    {title:'Administration', items:[
+      {href:'/admin/users', label:'Admin comptes', icon:'M9 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 19a6 6 0 0 1 12 0M16 11h5M16 15h5'},
+      {href:'/admin/orders', label:'Admin commandes', icon:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'},
+      {href:'/admin/billing', label:'Admin abonnements', icon:'M3 7h18v11H3zM3 11h18'},
+      {href:'/admin/email', label:'Admin e-mails', icon:'M3 6h18v12H3zM3 7l9 6 9-6'},
+      {href:'/admin/push', label:'Admin notifications', icon:'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20h4'},
+      {href:'/admin/observability', label:'Supervision', icon:'M3 12h4l2-6 4 12 2-6h6'},
+      {href:'/admin/settings', label:'Réglages', icon:'M4 7h10M18 7h2M4 17h2M10 17h10M15 4v6M8 14v6'}
+    ]}
+  ];
+
+  var DOCS = [
+    {nb:'FAC-2026-000004', typ:'Facture', client:'Atelier du Ponant', date:'22 déc. 2026', amount:'1 248,60 €', status:'Émise', tone:'info'},
+    {nb:'FAC-2026-000003', typ:'Facture', client:'Maison Kervel', date:'19 déc. 2026', amount:'642,00 €', status:'Émise', tone:'info'},
+    {nb:'AV-2026-000002', typ:'Avoir', client:'Atelier du Ponant', date:'18 déc. 2026', amount:'−189,50 €', status:'Émis', tone:'info'},
+    {nb:'FAC-2026-000002', typ:'Facture', client:'Comptoir Lorientais', date:'15 déc. 2026', amount:'2 310,40 €', status:'Payée', tone:'success'},
+    {nb:'DEV-2026-000011', typ:'Devis', client:'Maison Kervel', date:'12 déc. 2026', amount:'890,00 €', status:'En attente', tone:'warning'}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var main = $('main'), drawer = $('app-drawer'), overlay = $('overlay'), menuBtn = $('menu-btn'), closeBtn = $('close-btn'), content = $('content');
+  var open = false;
+
+  function icon(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'; }
+
+  function pathname(){
+    var h = location.hash.replace(/^#/, '');
+    return h && h.charAt(0) === '/' ? h : '/documents';
+  }
+  function isActive(path, href){
+    if (href === '/') return path === '/';
+    return path === href || path.indexOf(href + '/') === 0;
+  }
+  function labelFor(path){
+    for (var g = 0; g < GROUPS.length; g++) for (var i = 0; i < GROUPS[g].items.length; i++) if (GROUPS[g].items[i].href === path) return GROUPS[g].items[i].label;
+    return 'Documents';
+  }
+
+  function renderNav(target){
+    var html = '';
+    GROUPS.forEach(function(group){
+      html += '<div class="nav-group"><p class="nav-title">'+group.title+'</p><ul class="nav-list">';
+      group.items.forEach(function(it){
+        var a = isActive(pathname(), it.href) ? ' aria-current="page"' : '';
+        html += '<li><a class="nav-link" href="#'+it.href+'"'+a+'>'+icon(it.icon)+'<span>'+it.label+'</span></a></li>';
+      });
+      html += '</ul></div>';
+    });
+    target.innerHTML = html;
+  }
+
+  function renderPage(){
+    var path = pathname();
+    if (path === '/documents') {
+      var rows = DOCS.map(function(d){
+        return '<div class="row"><div class="row-main"><span class="num">'+d.nb+'</span><span class="dim">'+d.typ+'</span><span>'+d.client+'</span><span class="muted">'+d.date+'</span></div><div class="row-end"><span class="amount">'+d.amount+'</span><span class="badge '+d.tone+'">'+d.status+'</span></div></div>';
+      }).join('');
+      content.innerHTML = '<div class="page-head"><div><h1>Documents</h1><p class="sub">Factures, avoirs et bons de livraison émis depuis votre espace.</p></div><button type="button" class="btn-primary">+ Nouvelle facture</button></div>'
+        + '<div class="tabs" role="group" aria-label="Filtrer les documents"><button type="button" class="tab" aria-pressed="true">Tous</button><button type="button" class="tab" aria-pressed="false">Factures</button><button type="button" class="tab" aria-pressed="false">Avoirs</button><button type="button" class="tab" aria-pressed="false">Bons de livraison</button></div>'
+        + '<div class="card"><div class="card-head"><span>DOCUMENT</span><span>MONTANT TTC · STATUT</span></div>'+rows+'</div>'
+        + '<span class="note">Aperçu interactif de la coque v3 · contenu illustratif</span>';
+    } else {
+      var title = labelFor(path);
+      content.innerHTML = '<div class="page-head"><div><h1>'+title+'</h1><p class="sub">Écran « '+title+' » — cet aperçu ne montre que la coque ; le contenu réel de la page n\'est pas repris ici.</p></div></div>'
+        + '<div class="empty"><strong>La coque est en place sur cet écran.</strong>Navigation groupée, état actif, déconnexion en bas de la barre latérale ; sous 720 px, le menu passe dans un tiroir ouvert par le bouton en haut à gauche.</div>'
+        + '<span class="note">Aperçu interactif de la coque v3 · contenu illustratif</span>';
+    }
+    renderNav($('nav-desktop'));
+    renderNav($('nav-drawer'));
+  }
+
+  function focusables(){
+    return Array.prototype.slice.call(drawer.querySelectorAll('a[href], button:not([disabled])'));
+  }
+
+  function setOpen(next){
+    if (next === open) return;
+    open = next;
+    if (open) {
+      drawer.hidden = false; overlay.hidden = false;
+      menuBtn.setAttribute('aria-expanded', 'true');
+      main.inert = true;
+      document.body.style.overflow = 'hidden';
+      var list = focusables(); if (list[0]) list[0].focus();
+    } else {
+      drawer.hidden = true; overlay.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+      main.inert = false;
+      document.body.style.overflow = '';
+      menuBtn.focus();
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+    if (e.key !== 'Tab') return;
+    var list = focusables(); if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  menuBtn.addEventListener('click', function(){ setOpen(true); });
+  closeBtn.addEventListener('click', function(){ setOpen(false); });
+  overlay.addEventListener('click', function(){ setOpen(false); });
+  drawer.addEventListener('click', function(e){ var a = e.target.closest ? e.target.closest('a') : null; if (a) setOpen(false); });
+  ['logout-desktop'].forEach(function(id){ $(id).addEventListener('click', function(){ alert('Aperçu : la déconnexion ramènerait ici à l\'écran de connexion.'); }); });
+  window.addEventListener('hashchange', function(){ if (open) setOpen(false); renderPage(); });
+  renderPage();
+})();
+</script>
+</body>
+</html>

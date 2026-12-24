@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CommerceNet — La vitrine sociale des commerçants</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3341d9"><title>CommerceNet — La vitrine sociale des commerçants</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;font-family:'Figtree',system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f5f9;color:#14172b}button,input,select,textarea{font-family:inherit}button{cursor:pointer}
@@ -23,13 +23,34 @@
 .prod .badge{display:inline-block!important;width:auto!important;max-width:140px!important;margin-bottom:8px}
 .prodimg{height:150px;border-radius:12px;overflow:hidden;margin:-4px -4px 14px;background:#eef0ff}.prodimg img{width:100%;height:100%;object-fit:cover;display:block}
 .photoprev{display:none;width:150px;height:100px;object-fit:cover;border-radius:10px;border:1px solid #e3e5ee;margin-top:10px}
-</style></head><body>
+</style><style>
+/* --- Version mobile : stories, commentaires en ligne, photo compressée --- */
+.story{border:0;background:transparent;padding:0;font-family:inherit;color:#14172b;text-align:center}
+.cform{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.cform .input{flex:1;min-width:140px;padding:8px 10px;font-size:14px}
+.cform .btn{padding:8px 12px;font-size:13px}
+#storyView{position:fixed;inset:0;z-index:200;background:#0b0d1a;display:none;flex-direction:column}
+#storyView.on{display:flex}
+.sv-bars{display:flex;gap:4px;padding:12px 12px 0}
+.sv-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;display:block}
+.sv-bars i b{display:block;height:100%;width:0;background:#fff}
+.sv-head{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.sv-head .ava{width:36px;height:36px;border-width:0;box-shadow:none;font-size:12px;flex:0 0 auto}
+.sv-head .sv-name{font-weight:700;font-size:14px}
+.sv-head .sv-tag{font-size:11px;opacity:.8}
+.sv-close{margin-left:auto;background:transparent;border:0;color:#fff;font-size:28px;line-height:1;padding:4px 10px;cursor:pointer}
+.sv-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.sv-img{flex:1;min-height:0;width:100%;object-fit:contain;background:#000;display:block}
+.sv-cap{color:#fff;padding:14px 16px calc(18px + env(safe-area-inset-bottom));font-size:14px;line-height:1.45;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,0))}
+.sv-cap button{margin-top:10px}
+</style>
+</head><body>
 <div id="login" class="login"><div class="card"><div class="brand">CommerceNet</div><p class="sub">CommerceNet — la vitrine sociale du commerce de proximité et de gros. Ici, on se fait connaître avant de vendre. Données enregistrées uniquement sur cet appareil.</p><p class="sub"><b>Essayez sans compte :</b> choisissez un profil ci-dessous.</p><button class="btn full" onclick="enterDemo('commercant')">Entrer comme commerçant — Maison Léa</button><p></p><button class="btn alt full" onclick="enterDemo('grossiste')">Entrer comme grossiste — Sud Distribution</button><p class="sub" style="margin-top:16px">Version de démonstration : API, paiement et envoi d’e-mails ne sont pas branchés.</p></div></div>
 <div id="app" class="app"><aside class="side"><div class="brand">CommerceNet</div><p class="sub" style="color:#9dd9c6;margin:6px 0 0">Espace commerçant</p><nav><button data-tab="fil" class="on" onclick="go('fil')">Le fil</button><button data-tab="marche" onclick="go('marche')">Découvrir</button><button class="create" onclick="openComposer()" aria-label="Créer">+</button><button data-tab="reseau" onclick="go('reseau')">Réseau</button><button data-tab="compte" onclick="go('compte')">Ma vitrine</button></nav></aside>
-<main class="main"><div class="top"><div><div id="orgName" class="brand" style="font-size:21px"></div><div id="who" class="muted"></div></div><div class="row"><span class="pill">Démonstration locale</span><button class="btn alt" onclick="alert('3 nouvelles notifications : j’aime, commentaire et nouveau contact.')">♥</button></div></div>
+<main class="main"><div class="top"><div><div id="orgName" class="brand" style="font-size:21px"></div><div id="who" class="muted"></div></div><div class="row"><span class="pill">Démonstration locale</span><button class="btn alt" onclick="notify()">♥</button></div></div>
 <div id="flash"></div>
 <section id="fil" class="section on"><div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,#eef0ff,#fff)"><div class="row between wrap"><div><span class="pill">Réseau social du commerce</span><h1 style="margin:10px 0 4px;font-size:26px">Faire connaître votre commerce avant tout</h1><p class="sub" style="margin:0">Produits, nouveautés, PLV, zones promo, mises en avant et animations du point de vente.</p></div><button class="btn" onclick="document.getElementById('postText').focus()">Mettre en avant</button></div></div>
-<div class="muted" style="font-weight:700;margin-bottom:8px">À la une · vitrines et arrivages du jour</div><div class="stories"><div class="story add" onclick="document.getElementById('postText').focus()"><div class="ava">+</div><span>Publier</span></div><div class="story" onclick="setFilter('Nouveauté')"><div class="ava" style="background:url('img/pain.jpg') center/cover" aria-label="Pain au levain"></div><span>Nouveauté</span></div><div class="story" onclick="setFilter('PLV')"><div class="ava" style="background:url('img/plv.jpg') center/cover" aria-label="PLV farine"></div><span>PLV</span></div><div class="story" onclick="setFilter('Offre')"><div class="ava" style="background:url('img/confiture.jpg') center/cover" aria-label="Confitures"></div><span>Offre</span></div><div class="story" onclick="setFilter('Animation')"><div class="ava" style="background:url('img/fleurs.jpg') center/cover" aria-label="Fleurs"></div><span>Animation</span></div><div class="story" onclick="setFilter('Exposition')"><div class="ava" style="background:url('img/fromages.jpg') center/cover" aria-label="Fromages"></div><span>Expo</span></div></div>
+<div class="muted" style="font-weight:700;margin-bottom:8px">À la une · vitrines et arrivages du jour</div><div class="stories" id="stories" aria-label="Stories des commerçants"></div>
 <div class="card"><h2>Mettre en avant mon commerce</h2><div class="row wrap"><select id="postType" style="max-width:190px"><option>Produit</option><option>Nouveauté</option><option>Offre</option><option>PLV</option><option>Animation</option><option>Exposition</option></select><select id="postProduct" style="max-width:230px"></select></div><textarea id="postText" rows="3" style="margin-top:10px" placeholder="Présentez un produit, une PLV, une mise en avant, une animation ou une exposition…"></textarea><div class="row wrap" style="margin-top:10px"><label class="btn alt" for="postPhoto">Ajouter une photo</label><input id="postPhoto" type="file" accept="image/*" onchange="pickPhoto(this)" style="display:none"><span id="photoName" class="muted">Photo optionnelle — JPG ou PNG</span><img id="photoPrev" class="photoprev" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Aperçu de la photo"></div><div class="row between wrap" style="margin-top:10px"><span class="muted">Le fil reste social : réactions, commentaires, partage et enregistrement. Pas de bouton de commande obligatoire.</span><button class="btn" onclick="publish()">Publier</button></div></div>
 <div class="filters" id="feedFilters"></div><div class="card"><h2>Le fil des commerçants</h2><div id="feed"></div></div></section>
 <section id="marche" class="section"><div class="card"><div class="row between wrap"><h2 style="margin:0">Découvrir</h2><div class="row wrap"><button class="btn alt" onclick="go('commandes')">Mes commandes <span id="cartCount">0</span></button><button class="btn red" onclick="clearCart()">Vider le panier</button></div></div><div class="row wrap" style="margin-top:14px"><input id="search" class="input" style="max-width:340px" placeholder="Rechercher un produit…" oninput="render()"><select id="cat" style="max-width:200px" onchange="render()"><option value="Tous">Toutes catégories</option><option>Boulangerie</option><option>Épicerie</option><option>Fromagerie</option><option>Fleurs</option></select><button class="btn" onclick="checkout()">Passer la commande</button></div></div><div id="products" class="grid" style="margin-top:16px"></div></section>
@@ -37,8 +58,13 @@
 <section id="commandes" class="section"><div class="card"><div class="row between"><h2 style="margin:0">Mes commandes</h2><button class="btn alt" onclick="render()">Actualiser</button></div><div id="orders"></div></div></section>
 <section id="compte" class="section"><div class="card"><h2>Sécurité du compte</h2><div class="grid"><div><div class="muted">Double authentification</div><b>activée</b></div><div><div class="muted">Codes de secours restants</div><b>8</b></div><div><div class="muted">Dernière connexion</div><b id="lastLogin"></b></div></div></div><div class="card" style="margin-top:16px"><h2>Mes données</h2><p class="sub">Téléchargez vos données de démonstration au format JSON.</p><button class="btn" onclick="exportData()">Exporter en JSON</button></div><div class="card" style="margin-top:16px;border-color:#fecaca"><h2 style="color:#b91c1c">Réinitialiser la démonstration</h2><p class="sub">Efface toutes les modifications locales et remet le jeu de démonstration.</p><button class="btn red" onclick="resetDemo()">Réinitialiser</button></div></section>
 </main></div>
+<div id="storyView" role="dialog" aria-modal="true" aria-label="Story">
+  <div class="sv-bars"><i><b id="svBar"></b></i></div>
+  <div class="sv-head"><div class="ava" id="svAv"></div><div><div class="sv-name" id="svName"></div><div class="sv-tag" id="svTag"></div></div><button class="sv-close" aria-label="Fermer la story" onclick="closeStory()">×</button></div>
+  <div class="sv-body"><img class="sv-img" id="svImg" alt="Story"><div class="sv-cap"><span id="svCap"></span><br><button class="btn alt" onclick="storyToPost()">Voir la publication</button></div></div>
+</div>
 <script>
-var KEY='commercenet-demo-v5'; var pendingPhoto=''; var S=null; var current='fil'; var feedFilter='Tout';
+var KEY='commercenet-demo-v5'; var pendingPhoto=''; var S=null; var current='fil'; var feedFilter='Tout'; var commentingId=null; var storyTimer=null;
 function seed(){return {
  user:{name:'Camille Martin',role:'commerçant'},org:{name:'Maison Léa',city:'Nantes'},lastLogin:new Date().toLocaleString('fr-FR'),
  products:[
@@ -58,22 +84,83 @@ function seed(){return {
  ],
  requests:[{id:1,title:'Recherche fournisseur de farine bio',org:'Maison Léa',city:'Nantes',status:'ouverte'}],orders:[],cart:[]};}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null;}if(!S)S=seed();}
-function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){flash('Stockage de l’appareil plein : retirez une publication avec photo ou réinitialisez la démo.',true);return false;}}
 function enterDemo(role){load();if(role==='grossiste'){S.user={name:'Thomas Bernard',role:'grossiste'};S.org={name:'Sud Distribution',city:'Bordeaux'};}else{S.user={name:'Camille Martin',role:'commerçant'};S.org={name:'Maison Léa',city:'Nantes'};}S.lastLogin=new Date().toLocaleString('fr-FR');save();document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');go('fil');}
 function go(tab){current=tab;if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0);document.querySelectorAll('.section').forEach(function(e){e.classList.toggle('on',e.id===tab);});document.querySelectorAll('.side nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});render();}
 function flash(msg,bad){var f=document.getElementById('flash');f.innerHTML='<div class="msg'+(bad?' err':'')+'">'+msg+'</div>';setTimeout(function(){if(f.innerHTML) f.innerHTML='';},3500);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function setTxt(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
 function render(){load();setTxt('orgName',S.org.name+' · '+S.org.city);setTxt('who',S.user.name+' — '+S.user.role);setTxt('postCount',S.posts.length);setTxt('prodCount',S.products.length);setTxt('ordCount',S.orders.length);var cc=S.cart.reduce(function(a,b){return a+b.qty;},0);setTxt('cartCount',cc);setTxt('lastLogin',S.lastLogin||'—');
-var feed=document.getElementById('feed');var list=S.posts.filter(function(p){return feedFilter==='Tout'||p.type===feedFilter;});feed.innerHTML=list.map(function(p){var prod=S.products.find(function(x){return x.id===p.productId;});var cs=p.commentsList||[];var med=(p.media||'');var isImg=med.indexOf('img/')===0||med.indexOf('data:image')===0;var av=p.avatar?'<img class="avatarimg" src="'+p.avatar+'" alt="">':'<div class="ava" style="width:42px;height:42px;font-size:13px;box-shadow:none;border:0;background:'+(p.color||'#3341d9')+'">'+esc(p.author.slice(0,2).toUpperCase())+'</div>';var mediaHtml=isImg?'<div class="media"><img src="'+med+'" alt="Publication de '+esc(p.author)+'"><span class="tag">'+esc(p.type||'Mise en avant')+'</span></div>':'<div class="media" style="display:flex;align-items:flex-end;padding:14px;height:220px;background:'+(p.media||'linear-gradient(135deg,#3341d9,#7c86ff)')+'"><span class="tag">'+esc(p.type||'Mise en avant')+'</span></div>';return '<article class="post"><div class="row between"><div class="row">'+av+'<div><b>'+esc(p.author)+'</b> <span class="badge">'+esc(p.type||'Produit')+'</span><div class="meta">Vérifié · '+esc(p.place||'Commerce de proximité')+'</div></div></div><button class="btn alt" onclick="savePost('+p.id+')">'+(p.saved?'Gardé':'Garder')+'</button></div>'+mediaHtml+'<p class="caption">'+esc(p.text).replace(/\n/g,'<br>')+'</p>'+(prod?'<button class="linkbtn" onclick="showProduct('+prod.id+')">Voir dans la vitrine · '+esc(prod.name)+' — '+prod.price.toFixed(2).replace('.',',')+' €</button>':'')+'<div class="postactions"><button class="btn alt" aria-pressed="'+(p.liked?'true':'false')+'" onclick="like('+p.id+')">'+(p.liked?'❤️ Coup de cœur':'Coup de cœur')+' · '+p.likes+'</button><button class="btn alt" onclick="commentPost('+p.id+')">Commenter · '+p.comments+'</button><button class="btn alt" onclick="sharePost()">Partager</button></div>'+(cs.length?'<div class="comments">'+cs.map(function(c){return '<div class="comment"><b>'+esc(c.a)+'</b> '+esc(c.t)+'</div>';}).join('')+'</div>':'')+'</article>';}).join('')||'<p class="muted">Aucune publication pour ce filtre.</p>';
+var feed=document.getElementById('feed');var list=S.posts.filter(function(p){return feedFilter==='Tout'||p.type===feedFilter;});feed.innerHTML=list.map(function(p){var prod=S.products.find(function(x){return x.id===p.productId;});var cs=p.commentsList||[];var med=(p.media||'');var isImg=med.indexOf('img/')===0||med.indexOf('data:image')===0;var av=p.avatar?'<img class="avatarimg" src="'+p.avatar+'" alt="">':'<div class="ava" style="width:42px;height:42px;font-size:13px;box-shadow:none;border:0;background:'+(p.color||'#3341d9')+'">'+esc(p.author.slice(0,2).toUpperCase())+'</div>';var mediaHtml=isImg?'<div class="media"><img src="'+med+'" alt="Publication de '+esc(p.author)+'"><span class="tag">'+esc(p.type||'Mise en avant')+'</span></div>':'<div class="media" style="display:flex;align-items:flex-end;padding:14px;height:220px;background:'+(p.media||'linear-gradient(135deg,#3341d9,#7c86ff)')+'"><span class="tag">'+esc(p.type||'Mise en avant')+'</span></div>';return '<article class="post"><div class="row between"><div class="row">'+av+'<div><b>'+esc(p.author)+'</b> <span class="badge">'+esc(p.type||'Produit')+'</span><div class="meta">Vérifié · '+esc(p.place||'Commerce de proximité')+'</div></div></div><button class="btn alt" onclick="savePost('+p.id+')">'+(p.saved?'Gardé':'Garder')+'</button></div>'+mediaHtml+'<p class="caption">'+esc(p.text).replace(/\n/g,'<br>')+'</p>'+(prod?'<button class="linkbtn" onclick="showProduct('+prod.id+')">Voir dans la vitrine · '+esc(prod.name)+' — '+prod.price.toFixed(2).replace('.',',')+' €</button>':'')+'<div class="postactions"><button class="btn alt" aria-pressed="'+(p.liked?'true':'false')+'" onclick="like('+p.id+')">'+(p.liked?'❤️ Coup de cœur':'Coup de cœur')+' · '+p.likes+'</button><button class="btn alt" onclick="commentPost('+p.id+')">Commenter · '+p.comments+'</button><button class="btn alt" onclick="sharePost()">Partager</button></div>'+((cs.length||commentingId===p.id)?'<div class="comments">'+cs.map(function(c){return '<div class="comment"><b>'+esc(c.a)+'</b> '+esc(c.t)+'</div>';}).join('')+(commentingId===p.id?'<div class="cform"><input id="cinput" class="input" placeholder="Votre commentaire…" onkeydown="if(event.key===\'Enter\')sendComment('+p.id+')"><button class="btn" onclick="sendComment('+p.id+')">Envoyer</button><button class="btn alt" onclick="cancelComment()">Annuler</button></div>':'')+'</div>':'')+'</article>';}).join('')||'<p class="muted">Aucune publication pour ce filtre.</p>';
 var fp=document.getElementById('feedFilters');if(fp)fp.innerHTML=['Tout','Produit','Nouveauté','Offre','PLV','Animation','Exposition'].map(function(f){return '<button class="'+(feedFilter===f?'on':'')+'" onclick="setFilter(\''+f+'\')">'+f+'</button>';}).join('');var ps=document.getElementById('postProduct');if(ps&&!ps.options.length){ps.innerHTML='<option value="">Aucun produit lié</option>'+S.products.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('');}
 var q=(document.getElementById('search').value||'').toLowerCase();var cat=document.getElementById('cat').value;var prods=S.products.filter(function(p){return (cat==='Tous'||p.cat===cat)&&(p.name+' '+p.desc+' '+p.shop).toLowerCase().indexOf(q)>=0;});document.getElementById('products').innerHTML=prods.map(function(p){return '<div class="prod"><div class="prodimg"><img src="'+(p.img||'')+'" alt="'+esc(p.name)+'"></div><div class="badge">'+esc(p.cat)+'</div><h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.shop)+' · stock '+p.stock+'</div><p class="sub">'+esc(p.desc)+'</p><div class="row between"><span class="price">'+p.price.toFixed(2).replace('.',',')+' €</span><button class="btn" onclick="addCart('+p.id+')">Ajouter</button></div></div>';}).join('')||'<p class="muted">Aucun produit.</p>';
 document.getElementById('requests').innerHTML=S.requests.map(function(r){return '<div class="card"><span class="pill">'+esc(r.status)+'</span><h3>'+esc(r.title)+'</h3><div class="muted">'+esc(r.org)+' · '+esc(r.city)+'</div><div class="row" style="margin-top:10px"><button class="btn alt" onclick="replyReq('+r.id+')">Répondre</button></div></div>';}).join('');
-document.getElementById('orders').innerHTML=S.orders.map(function(o){return '<div class="post"><div class="row between"><b>Commande '+esc(o.ref)+'</b><span class="pill">'+esc(o.status)+'</span></div><div class="muted">'+o.items.map(function(i){return esc(i.name)+' × '+i.qty;}).join(' · ')+'</div><div class="price">'+o.total.toFixed(2).replace('.',',')+' €</div><button class="btn alt" onclick="advance('+o.id+')">Faire avancer le statut</button></div>';}).join('')||'<p class="muted">Aucune commande pour le moment.</p>';}
-function setFilter(f){feedFilter=f;render();}function openComposer(){go('fil');setTimeout(function(){var t=document.getElementById('postText');if(t)t.focus();},60);}function pickPhoto(input){var f=input.files&&input.files[0];if(!f)return;if(f.size>1500000){flash('Photo trop lourde : 1,5 Mo maximum pour la démo.',true);input.value='';return;}var r=new FileReader();r.onload=function(){pendingPhoto=r.result;var pv=document.getElementById('photoPrev');pv.src=pendingPhoto;pv.style.display='block';document.getElementById('photoName').textContent=f.name;flash('Photo ajoutée à la publication.');};r.readAsDataURL(f);}
+document.getElementById('orders').innerHTML=S.orders.map(function(o){return '<div class="post"><div class="row between"><b>Commande '+esc(o.ref)+'</b><span class="pill">'+esc(o.status)+'</span></div><div class="muted">'+o.items.map(function(i){return esc(i.name)+' × '+i.qty;}).join(' · ')+'</div><div class="price">'+o.total.toFixed(2).replace('.',',')+' €</div><button class="btn alt" onclick="advance('+o.id+')">Faire avancer le statut</button></div>';}).join('')||'<p class="muted">Aucune commande pour le moment.</p>';renderStories();if(commentingId!==null){var ci=document.getElementById('cinput');if(ci)ci.focus();}}
+function setFilter(f){feedFilter=f;render();}function openComposer(){go('fil');setTimeout(function(){var t=document.getElementById('postText');if(t)t.focus();},60);}function pickPhoto(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  if(f.size>15000000){flash('Photo trop lourde : 15 Mo maximum.',true);input.value='';return;}
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1280, w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        if(w>max||h>max){var k=Math.min(max/w,max/h); w=Math.round(w*k); h=Math.round(h*k);}
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        var ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        var data=c.toDataURL('image/jpeg',0.82);
+        if(data.length>1500000){data=c.toDataURL('image/jpeg',0.62);}
+        applyPhoto(data,f.name);
+      }catch(e){fallbackPhoto(r.result,f);}
+    };
+    img.onerror=function(){fallbackPhoto(r.result,f);};
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
+function fallbackPhoto(data,f){
+  if(String(data).length>1500000){flash('Cette photo ne peut pas être compressée sur cet appareil : choisissez une autre image.',true);var inp=document.getElementById('postPhoto');if(inp)inp.value='';return;}
+  applyPhoto(data,f.name);
+}
+function applyPhoto(data,name){
+  pendingPhoto=data;
+  var pv=document.getElementById('photoPrev'); if(pv){pv.src=pendingPhoto; pv.style.display='block';}
+  var pn=document.getElementById('photoName'); if(pn) pn.textContent='Photo prête : '+name;
+  flash('Photo ajoutée à la publication. Écrivez un texte puis appuyez sur Publier.');
+}
 function showProduct(id){var p=S.products.find(function(x){return x.id===id;});if(!p)return;flash(p.name+' — '+p.price.toFixed(2).replace('.',',')+' € · '+p.shop+' · stock '+p.stock);go('marche');setTimeout(function(){var q=document.getElementById('search');if(q){q.value=p.name;render();}},250);}
-function publish(){var t=document.getElementById('postText').value.trim();if(!t){flash('Écrivez un texte avant de publier.',true);return;}var ty=document.getElementById('postType').value;var pid=Number(document.getElementById('postProduct').value)||null;var colors={'Produit':'linear-gradient(135deg,#3341d9,#7c86ff)','Nouveauté':'linear-gradient(135deg,#f6d365,#fda085)','Offre':'linear-gradient(135deg,#f857a6,#ff5858)','PLV':'linear-gradient(135deg,#667eea,#764ba2)','Animation':'linear-gradient(135deg,#11998e,#38ef7d)','Exposition':'linear-gradient(135deg,#14172b,#434a7a)'};S.posts.unshift({id:Date.now(),author:S.org.name,badge:true,type:ty,text:t,media:pendingPhoto||colors[ty]||colors.Produit,avatar:pendingPhoto||null,color:'#3341d9',place:S.org.city,likes:0,comments:0,commentsList:[],productId:pid,saved:false});save();pendingPhoto='';document.getElementById('postText').value='';var pp=document.getElementById('postPhoto');if(pp)pp.value='';var pv=document.getElementById('photoPrev');if(pv){pv.style.display='none';pv.src='';}var pn=document.getElementById('photoName');if(pn)pn.textContent='Photo optionnelle — JPG ou PNG';feedFilter='Tout';flash('Publication ajoutée au fil.');render();}
-function commentPost(id){var p=S.posts.find(function(x){return x.id===id;});if(!p)return;var c=prompt('Votre commentaire :');if(c&&c.trim()){if(!p.commentsList)p.commentsList=[];p.commentsList.push({a:S.user.name,t:c.trim()});p.comments++;save();render();flash('Commentaire publié.');}}
+function publish(){
+  var t=document.getElementById('postText').value.trim();
+  if(!t&&!pendingPhoto){flash('Écrivez un texte ou ajoutez une photo avant de publier.',true);return;}
+  var ty=document.getElementById('postType').value;
+  var pid=Number(document.getElementById('postProduct').value)||null;
+  var colors={'Produit':'linear-gradient(135deg,#3341d9,#7c86ff)','Nouveauté':'linear-gradient(135deg,#f6d365,#fda085)','Offre':'linear-gradient(135deg,#f857a6,#ff5858)','PLV':'linear-gradient(135deg,#667eea,#764ba2)','Animation':'linear-gradient(135deg,#11998e,#38ef7d)','Exposition':'linear-gradient(135deg,#14172b,#434a7a)'};
+  var hadPhoto=!!pendingPhoto;
+  S.posts.unshift({id:Date.now(),author:S.org.name,badge:true,type:ty,text:t,media:pendingPhoto||colors[ty]||colors.Produit,avatar:null,color:'#3341d9',place:S.org.city,likes:0,comments:0,commentsList:[],productId:pid,saved:false});
+  if(!save()){S.posts.shift();return;}
+  pendingPhoto='';
+  document.getElementById('postText').value='';
+  var pp=document.getElementById('postPhoto'); if(pp) pp.value='';
+  var pv=document.getElementById('photoPrev'); if(pv){pv.style.display='none'; pv.src='';}
+  var pn=document.getElementById('photoName'); if(pn) pn.textContent='Photo optionnelle — JPG ou PNG';
+  feedFilter='Tout';
+  flash(hadPhoto?'Publication avec photo ajoutée au fil et aux stories.':'Publication ajoutée au fil.');
+  go('fil');
+  var f=document.getElementById('feed'); if(f&&f.scrollIntoView){try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
+}
+function commentPost(id){commentingId=id;render();var ci=document.getElementById('cinput');if(ci)ci.focus();}
+function cancelComment(){commentingId=null;render();}
+function sendComment(id){
+  var inp=document.getElementById('cinput'); var c=inp?inp.value.trim():'';
+  if(!c){flash('Écrivez votre commentaire avant d’envoyer.',true);return;}
+  var p=S.posts.find(function(x){return x.id===id;}); if(!p) return;
+  if(!p.commentsList) p.commentsList=[];
+  p.commentsList.push({a:S.user.name,t:c});
+  p.comments=(p.commentsList.length);
+  commentingId=null;
+  if(save())flash('Commentaire publié.');
+  render();
+}
 function like(id){var p=S.posts.find(function(x){return x.id===id;});if(!p)return;if(p.liked){p.likes=Math.max(0,p.likes-1);p.liked=false;}else{p.likes++;p.liked=true;}save();render();}
 function sharePost(){flash('Lien de la publication copié (démonstration).');}function savePost(id){var p=S.posts.find(function(x){return x.id===id;});if(!p)return;p.saved=!p.saved;save();render();}
 function addCart(id){var p=S.products.find(function(x){return x.id===id;});if(!p)return;var l=S.cart.find(function(x){return x.id===id;});if(l)l.qty++;else S.cart.push({id:p.id,name:p.name,price:p.price,qty:1});save();flash(p.name+' ajouté au panier.');render();}
@@ -84,4 +171,34 @@ function addRequest(){var t=document.getElementById('reqTitle').value.trim();if(
 function replyReq(id){var r=S.requests.find(function(x){return x.id===id;});if(r){r.status='réponse envoyée';save();render();flash('Réponse enregistrée pour « '+r.title+' ».');}}
 function exportData(){var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='commercenet-donnees-demo.json';a.click();URL.revokeObjectURL(a.href);}
 function resetDemo(){pendingPhoto='';if(!confirm('Réinitialiser toutes les données de démonstration ?'))return;localStorage.removeItem(KEY);load();save();flash('Démonstration réinitialisée.');go('fil');}
+function notify(){flash('3 nouvelles notifications : j’aime, commentaire et nouveau contact.');}
+function renderStories(){
+  var el=document.getElementById('stories'); if(!el) return;
+  var list=S.posts.filter(function(p){return p.media&&(p.media.indexOf('img/')===0||p.media.indexOf('data:image')===0);}).slice(0,8);
+  el.innerHTML='<button class="story add" onclick="openComposer()"><div class="ava">+</div><span>Votre story</span></button>'+list.map(function(p){
+    return '<button class="story" onclick="openStory('+p.id+')"><div class="ava" style="background:url(\''+p.media+'\') center/cover"></div><span>'+esc(p.type||'Story')+'</span></button>';
+  }).join('');
+}
+function openStory(id){
+  var p=S.posts.find(function(x){return x.id===id;}); if(!p) return;
+  var ov=document.getElementById('storyView');
+  document.getElementById('svImg').src=p.media;
+  document.getElementById('svName').textContent=p.author;
+  document.getElementById('svTag').textContent=(p.type||'Story')+' · '+Math.max(1,Math.round((p.commentsList||[]).length+p.likes/10))+' interactions';
+  var av=document.getElementById('svAv'); av.style.background='url(\''+(p.avatar||p.media)+'\') center/cover';
+  document.getElementById('svCap').textContent=p.text.replace(/\n+/g,' ').slice(0,170)+((p.text||'').length>170?'…':'');
+  ov.dataset.post=id; ov.classList.add('on');
+  var bar=document.getElementById('svBar'); bar.style.transition='none'; bar.style.width='0%';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.transition='width 7s linear'; bar.style.width='100%';});});
+  clearTimeout(storyTimer); storyTimer=setTimeout(closeStory,7000);
+}
+function closeStory(){var ov=document.getElementById('storyView'); if(ov)ov.classList.remove('on'); clearTimeout(storyTimer);}
+function storyToPost(){
+  var ov=document.getElementById('storyView'); var id=Number(ov.dataset.post); closeStory();
+  var p=S.posts.find(function(x){return x.id===id;}); if(!p) return;
+  if(p.type) feedFilter=p.type; else feedFilter='Tout';
+  go('fil');
+  setTimeout(function(){var f=document.getElementById('feed'); if(f&&f.scrollIntoView){try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}},80);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeStory();});
 enterDemo('commercant');</script></body></html>

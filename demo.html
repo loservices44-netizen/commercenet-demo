@@ -43,6 +43,13 @@
 .sv-img{flex:1;min-height:0;width:100%;object-fit:contain;background:#000;display:block}
 .sv-cap{color:#fff;padding:14px 16px calc(18px + env(safe-area-inset-bottom));font-size:14px;line-height:1.45;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,0))}
 .sv-cap button{margin-top:10px}
+
+/* Correctifs après test téléphone */
+.stories,.filters{scrollbar-width:none;-ms-overflow-style:none}
+.stories::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none;height:0;width:0}
+#app.on{width:100%;max-width:680px;overflow-x:hidden}
+.sv-img{object-fit:cover}
+.cform .input{scroll-margin-bottom:120px}
 </style>
 </head><body>
 <div id="login" class="login"><div class="card"><div class="brand">CommerceNet</div><p class="sub">CommerceNet — la vitrine sociale du commerce de proximité et de gros. Ici, on se fait connaître avant de vendre. Données enregistrées uniquement sur cet appareil.</p><p class="sub"><b>Essayez sans compte :</b> choisissez un profil ci-dessous.</p><button class="btn full" onclick="enterDemo('commercant')">Entrer comme commerçant — Maison Léa</button><p></p><button class="btn alt full" onclick="enterDemo('grossiste')">Entrer comme grossiste — Sud Distribution</button><p class="sub" style="margin-top:16px">Version de démonstration : API, paiement et envoi d’e-mails ne sont pas branchés.</p></div></div>

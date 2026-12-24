@@ -1,151 +1,204 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CommerceNet mobile — démo interactive</title>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3341d9"><title>CommerceNet — La vitrine sociale des commerçants</title>
 <style>
-:root{--bg:#F7F8FC;--surface:#FFFFFF;--ink:#101828;--muted:#667085;--line:#E4E7EC;--primary:#3341D9;--soft:#EEF0FF;--on-soft:#3341D9;--on-primary:#FFFFFF;--danger:#B42318;--on-danger:#FFFFFF;--shadow:0 22px 60px rgba(16,24,40,.18)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#E9ECF5;color:var(--ink)}
-body{display:flex;justify-content:center;align-items:center;padding:24px}
-.phone{width:390px;height:844px;max-height:calc(100vh - 48px);background:var(--bg);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow);border:1px solid rgba(16,24,40,.08)}
-@media(max-width:520px){body{padding:0;background:var(--bg)}.phone{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0;box-shadow:none}}
-.top{height:92px;flex:0 0 auto;display:flex;align-items:flex-end;padding:0 18px 12px;gap:12px;background:var(--bg);position:relative}
-.status{position:absolute;top:10px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1px}
-.status-icons{display:flex;align-items:center;gap:6px}
-.logo{width:32px;height:32px;border-radius:10px;background:var(--primary);display:grid;place-items:center;flex:0 0 auto}
-.logo svg{width:18px;height:18px;stroke:var(--on-primary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.top h1{font-size:19px;line-height:1;margin:0;font-weight:750;letter-spacing:-.3px;flex:1}
-.icon-btn{border:0;background:transparent;color:var(--ink);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;position:relative}
-.icon-btn:active{background:var(--soft)}
-.icon-btn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.badge{position:absolute;top:5px;right:5px;min-width:18px;height:18px;border-radius:9px;background:var(--danger);color:var(--on-danger);font-size:10px;font-weight:750;display:grid;place-items:center;padding:0 4px}
-main{flex:1;min-height:0;overflow:auto;padding:8px 16px 28px;scrollbar-width:thin}
-.screen{display:none}.screen.active{display:block}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
-.row{display:flex;align-items:center}.between{justify-content:space-between}.gap8{gap:8px}.gap12{gap:12px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--on-soft);flex:0 0 auto}
-.avatar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.org{font-size:15px;font-weight:700}.meta{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:5px}
-.verified{width:14px;height:14px;border-radius:50%;background:var(--primary);display:inline-grid;place-items:center}
-.verified svg{width:10px;height:10px;stroke:var(--on-primary);fill:none;stroke-width:2.2}
-.product-visual{margin-top:14px;height:194px;border-radius:14px;background:linear-gradient(135deg,#F7EAD8,#DFC3A3);position:relative;overflow:hidden}
-.product-visual.dark{background:linear-gradient(135deg,#574635,#B69570)}
-.jar{position:absolute;border-radius:18px;border:2px solid #B88F61;background:#F4D8B2;box-shadow:0 12px 18px rgba(60,35,10,.12)}
-.jar.one{width:82px;height:112px;left:80px;bottom:22px}.jar.two{width:66px;height:78px;left:182px;bottom:22px;background:#EBD1AE}
-.lid{position:absolute;height:13px;border-radius:6px;background:#A97545;top:-8px;left:10px;right:10px}
-.label{position:absolute;left:12px;right:12px;top:38px;bottom:20px;background:#FFF7EA;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5D452E;font-size:8px;font-weight:750;text-align:center}.label small{font-weight:400;font-size:7px;color:#7A5C3F;margin-top:3px}
-.product-visual.two{background:linear-gradient(135deg,#E7EFE4,#B9CEB7);height:90px;margin-top:12px}
-.post-text{font-size:14.5px;line-height:1.42;margin:12px 0 0}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:var(--soft);color:var(--on-soft);border-radius:99px;padding:6px 11px;font-size:11px;font-weight:650}
-.divider{height:1px;background:var(--line);margin:12px 0 7px}
-.actions{display:flex;align-items:center;gap:2px}.actions .grow{flex:1;display:flex;flex-wrap:wrap;gap:2px}
-.act{border:0;background:transparent;color:var(--muted);min-width:44px;min-height:44px;padding:0 8px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:500 12.5px inherit;cursor:pointer}.act:active{background:var(--soft)}.act svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.act.liked{color:var(--primary)}.act.liked svg{fill:currentColor}.act.saved svg{fill:currentColor}
-.searchbar{display:flex;gap:8px;margin-bottom:4px}.field{flex:1;min-width:0;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0 14px;font:14px inherit;outline:none}.field:focus{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
-.btn{border:0;border-radius:14px;background:var(--primary);color:var(--on-primary);font:700 13.5px inherit;padding:0 16px;height:50px;cursor:pointer;white-space:nowrap}.btn:active{filter:brightness(.94)}.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--line)}
-.eyebrow{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.6px;margin:18px 4px 8px;text-transform:uppercase}
-.list-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.list-row{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:58px;cursor:pointer;border:0;background:transparent;color:var(--ink);width:100%;text-align:left;font:inherit}.list-row:active{background:var(--soft)}.list-row+.list-row{border-top:1px solid var(--line)}
-.list-row .avatar{width:32px;height:32px}.list-row .avatar svg{width:17px;height:17px}.list-title{font-size:13.5px;font-weight:650}.list-sub{font-size:11.5px;color:var(--muted);margin-top:2px}.chev{margin-left:auto;color:var(--muted);font-size:18px;line-height:1}
-.profile-card{display:flex;align-items:center;gap:14px}.profile-card .avatar{width:56px;height:56px}.profile-card .avatar svg{width:28px;height:28px}.profile-name{font-size:17px;font-weight:750}.profile-line{font-size:12.5px;color:var(--muted);margin-top:4px}
-.logout{width:100%;height:50px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:650 14px inherit;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;cursor:pointer}
-nav{height:70px;flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.nav-item{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 11px inherit;cursor:pointer}.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:var(--primary);font-weight:700}
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 26px;color:var(--muted)}.empty .avatar{width:64px;height:64px;border-radius:20px;margin-bottom:16px}.empty h2{color:var(--ink);font-size:18px;margin:0 0 6px}.empty p{font-size:14px;line-height:1.4;margin:0}
-.toast{position:absolute;left:20px;right:20px;bottom:82px;background:#101828;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;text-align:center;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:none}
-body.dark{--bg:#0B0D14;--surface:#14161F;--ink:#F2F4F7;--muted:#98A2B3;--line:#2D3345;--primary:#A9B4FF;--soft:#1E2340;--on-soft:#DDE2FF;--on-primary:#0B0D14;--danger:#FDA29B;--on-danger:#450A0A}
-body.dark{background:#07080D}
-@media(prefers-color-scheme:dark){body:not(.light){--bg:#0B0D14;--surface:#14161F;--ink:#F2F4F7;--muted:#98A2B3;--line:#2D3345;--primary:#A9B4FF;--soft:#1E2340;--on-soft:#DDE2FF;--on-primary:#0B0D14;--danger:#FDA29B;--on-danger:#450A0A}}
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:'Figtree',system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f5f9;color:#14172b}button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#eef0ff,#f4f5f9)}.card{background:#fff;border:1px solid #e3e5ee;border-radius:16px;padding:26px;box-shadow:0 12px 30px rgba(20,23,43,.08)}.login .card{width:100%;max-width:430px}.brand{color:#3341d9;font-size:26px;font-weight:800;letter-spacing:-.5px}.sub{color:#64748b;font-size:14px;line-height:1.5}.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:#3341d9;color:#fff}.btn.alt{background:#eef0ff;color:#3341d9}.btn.red{background:#fee2e2;color:#b91c1c}.btn.full{width:100%}.input,textarea,select{width:100%;border:1px solid #e3e5ee;border-radius:10px;padding:10px 12px;background:#fff}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.app{display:none;min-height:100vh;grid-template-columns:230px 1fr}.app.on{display:grid}.side{background:#fff;border-right:1px solid #e3e5ee;padding:22px 14px}.side .brand{display:block;margin-bottom:18px}.side nav{display:flex;flex-direction:column;gap:6px;margin-top:8px}.side nav button{background:transparent;border:0;color:#14172b;text-align:left;padding:11px 13px;border-radius:10px;font-weight:600}.side nav button.on{background:#14172b;color:#fff;font-weight:700}.main{padding:24px;min-width:0}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#eef0ff;color:#3341d9;font-size:12px;font-weight:700}.section{display:none}.section.on{display:block}.card h2,.card h3{margin-top:0}.muted{color:#64748b;font-size:14px}.post{border-top:1px solid #eef2f7;padding:16px 0}.post:first-child{border-top:0;padding-top:0}.badge{font-size:11px;color:#fff;background:#e8462a;padding:3px 9px 3px 15px;border-radius:3px;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}.prod{border:1px solid #e3e5ee;border-radius:16px;padding:16px;background:#fff}.price{font-weight:800;color:#3341d9;font-size:20px}.msg{padding:10px 12px;border-radius:10px;background:#eef0ff;color:#3341d9;font-size:14px;margin:10px 0}.err{background:#fef2f2;color:#b91c1c}.cart{position:relative}.cart span{position:absolute;top:-7px;right:-7px;background:#e8462a;color:#fff;border-radius:99px;padding:0 6px;font-size:11px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px}.story{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;min-width:72px;cursor:pointer}.ava{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:#14172b;border:3px solid #fff;box-shadow:0 0 0 2px #3341d9}.story.add .ava{background:#eef0ff;color:#3341d9;border:1px dashed #3341d9;box-shadow:none}.filters{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 10px}.filters button{border:1px solid #e3e5ee;background:#fff;color:#14172b;padding:7px 13px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}.filters button.on{background:#14172b;color:#fff;border-color:#14172b}.media{height:220px;border-radius:14px;margin:12px 0;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:18px}.postactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.postactions .btn{padding:8px 12px;font-size:13px}.linkbtn{background:#eef0ff;color:#3341d9;border:0;border-radius:10px;padding:9px 12px;font-weight:700}
+@media(max-width:800px){.app.on{display:block}.side{position:fixed;bottom:0;left:0;right:0;z-index:20;border-right:0;border-top:1px solid #e3e5ee;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.side .brand,.side .sub{display:none}.side nav{flex-direction:row;justify-content:space-around;margin:0;gap:2px}.side nav button{font-size:13px;padding:8px 10px;white-space:nowrap}.main{padding:14px 14px 86px}.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}}
+
+/* Mode réseau social type Instagram */
+.app.on{display:block;max-width:680px;margin:0 auto;padding-bottom:78px}.side{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;background:#fff;border-right:0;border-bottom:1px solid #e3e5ee;padding:12px 16px}.side .brand{margin:0}.side .sub{display:none}.side nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;align-items:center;gap:2px;margin:0;background:#fff;border-top:1px solid #e3e5ee;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.side nav button{padding:8px 10px;font-size:13px;text-align:center;white-space:nowrap;border-radius:10px}.side nav button.on{background:#eef0ff;color:#3341d9}.side nav button.create{background:#3341d9;color:#fff;font-size:20px;line-height:1;padding:7px 14px}.main{padding:14px 12px 24px}.top{display:none}.section .card{border-radius:16px}.post{border-top:1px solid #eef2f7;padding:16px 0}.post:first-child{border-top:0;padding-top:0}.media{height:320px;border-radius:14px;margin:12px 0;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:18px}.stories{padding-top:2px}.filters{padding-top:8px}.card{padding:16px}.sub{font-size:13px}
+@media(min-width:681px){.app.on{padding-bottom:24px}.side{position:sticky}.side nav{position:sticky;bottom:auto;left:auto;right:auto;border-top:0;border:1px solid #e3e5ee;border-radius:14px;margin-top:12px}.main{padding:14px 0}}
+</style><style>
+.media{padding:0!important;height:auto!important;aspect-ratio:3/2;overflow:hidden;position:relative;display:block!important;background:#e9ebf5;align-items:initial!important}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media .tag{position:absolute;left:12px;bottom:12px;background:rgba(20,23,43,.82);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.avatarimg{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block;border:2px solid #fff;box-shadow:0 0 0 1px #e3e5ee}
+.post .caption{font-size:15px;line-height:1.58;margin:12px 0;white-space:normal}
+.post .meta{font-size:12px;color:#64748b;margin-top:2px}
+.linkbtn{margin:2px 0 8px}
+.comments{margin-top:12px;background:#f7f8fc;border-radius:12px;padding:10px 12px}
+.comment{font-size:13px;line-height:1.45;margin:5px 0;color:#303449}.comment b{color:#14172b}
+.prod .badge{display:inline-block!important;width:auto!important;max-width:140px!important;margin-bottom:8px}
+.prodimg{height:150px;border-radius:12px;overflow:hidden;margin:-4px -4px 14px;background:#eef0ff}.prodimg img{width:100%;height:100%;object-fit:cover;display:block}
+.photoprev{display:none;width:150px;height:100px;object-fit:cover;border-radius:10px;border:1px solid #e3e5ee;margin-top:10px}
+</style><style>
+/* --- Version mobile : stories, commentaires en ligne, photo compressée --- */
+.story{border:0;background:transparent;padding:0;font-family:inherit;color:#14172b;text-align:center}
+.cform{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.cform .input{flex:1;min-width:140px;padding:8px 10px;font-size:14px}
+.cform .btn{padding:8px 12px;font-size:13px}
+#storyView{position:fixed;inset:0;z-index:200;background:#0b0d1a;display:none;flex-direction:column}
+#storyView.on{display:flex}
+.sv-bars{display:flex;gap:4px;padding:12px 12px 0}
+.sv-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;display:block}
+.sv-bars i b{display:block;height:100%;width:0;background:#fff}
+.sv-head{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.sv-head .ava{width:36px;height:36px;border-width:0;box-shadow:none;font-size:12px;flex:0 0 auto}
+.sv-head .sv-name{font-weight:700;font-size:14px}
+.sv-head .sv-tag{font-size:11px;opacity:.8}
+.sv-close{margin-left:auto;background:transparent;border:0;color:#fff;font-size:28px;line-height:1;padding:4px 10px;cursor:pointer}
+.sv-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.sv-img{flex:1;min-height:0;width:100%;object-fit:contain;background:#000;display:block}
+.sv-cap{color:#fff;padding:14px 16px calc(18px + env(safe-area-inset-bottom));font-size:14px;line-height:1.45;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,0))}
+.sv-cap button{margin-top:10px}
 </style>
-</head>
-<body>
-<div class="phone">
-  <header class="top">
-    <div class="status"><span>20:35</span><span class="status-icons">●●● <span style="display:inline-block;width:22px;height:10px;border:1.5px solid currentColor;border-radius:3px"></span></span></div>
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/><path d="M3 20h18"/></svg></div>
-    <h1 id="title">Le fil</h1>
-    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Clair / sombre"><svg viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 1 1 8.5 4 6.5 6.5 0 0 0 20 15.5z"/></svg></button>
-    <button class="icon-btn" aria-label="Notifications" onclick="toast('3 notifications non lues')"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l3 3H3z"/><path d="M10 20a2.5 2.5 0 0 0 4 0"/></svg><span class="badge">3</span></button>
-  </header>
-  <main id="main">
-    <section class="screen active" id="feed">
-      <article class="card" data-post="1">
-        <div class="row gap12"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/></svg></div><div><div class="org">Maison Léa</div><div class="meta">Produit <span class="verified"><svg viewBox="0 0 12 12"><path d="M2.5 6l2.2 2.2L9.5 3.5"/></svg></span></div></div></div>
-        <div class="product-visual"><div class="jar one"><div class="lid"></div><div class="label">MAISON LÉA<small>cire d’abeille</small></div></div><div class="jar two"><div class="lid"></div><div class="label">COFFRET<small>hiver</small></div></div></div>
-        <p class="post-text">Bougies coulées à la main, cire d’abeille et parfums d’hiver. Le coffret réunit trois parfums pour la maison.</p>
-        <div class="pills"><span class="pill">Bougie d’abeille</span><span class="pill">Coffret hiver</span></div>
-        <div class="divider"></div>
-        <div class="actions"><div class="grow"><button class="act like" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.6C19 15.6 12 20 12 20z"/></svg><span>24</span></button><button class="act" onclick="toast('Commentaire ajouté (démo)')"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg><span>5</span></button><button class="act" onclick="sharePost(this)"><svg viewBox="0 0 24 24"><path d="M12 3l8 8-8 8v-5H4V8h8z"/></svg><span>2</span></button></div><button class="act save" aria-label="Enregistrer" onclick="this.classList.toggle('saved');toast(this.classList.contains('saved')?'Enregistré dans vos favoris':'Retiré des favoris')"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button><button class="act" aria-label="Signaler" onclick="toast('Signalement envoyé à la modération')"><svg viewBox="0 0 24 24"><path d="M6 21V4m0 0h11l-2 4 2 4H6"/></svg></button></div>
-      </article>
-      <article class="card" data-post="2">
-        <div class="row gap12"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/></svg></div><div><div class="org">Atelier Nord</div><div class="meta">Nouveauté</div></div></div>
-        <div class="product-visual two"></div>
-        <p class="post-text">Savons surgras au lait d’avoine, fabriqués en petites séries à Lille.</p>
-      </article>
-    </section>
-    <section class="screen" id="search">
-      <div class="searchbar"><input class="field" id="q" placeholder="Rechercher un produit" aria-label="Rechercher"><button class="btn" id="searchBtn">Chercher</button></div>
-      <div id="searchError" style="display:none;color:var(--danger);font-size:13px;padding:4px 4px 0">Saisissez au moins 2 caractères</div>
-      <div id="results"></div>
-    </section>
-    <section class="screen" id="publish">
-      <div class="card"><h2 style="font-size:18px;margin:0 0 8px">Publier une nouveauté</h2><p style="font-size:14px;color:var(--muted);line-height:1.45;margin:0 0 16px">Partagez un produit, une offre ou une animation avec votre réseau.</p><textarea class="field" style="height:110px;padding:14px;width:100%;resize:none" placeholder="Que voulez-vous partager ?"></textarea><button class="btn" style="width:100%;margin-top:12px" onclick="toast('Publication ajoutée (démo)')">Publier</button></div>
-    </section>
-    <section class="screen" id="network">
-      <div class="card"><div class="org">Réseau</div><p style="font-size:14px;color:var(--muted);line-height:1.45;margin:8px 0 0">Retrouvez vos contacts commerçants et vos échanges.</p></div>
-      <div class="empty"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg></div><h2>Vos messages</h2><p>Une question, un devis, une commande : échangez directement avec votre réseau.</p></div>
-    </section>
-    <section class="screen" id="profile">
-      <div class="card profile-card"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/><path d="M3 20h18"/></svg></div><div><div class="profile-name">Ma vitrine</div><div class="profile-line">bonjour@maisonlea.fr</div><div class="profile-line">Notifications non lues : 3</div></div></div>
-      <div class="eyebrow">Gestion</div>
-      <div class="list-card">
-        <button class="list-row" onclick="openDetail('Notifications','Messages et alertes de votre activité')"><span class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/></svg></span><span><span class="list-title">Notifications</span><br><span class="list-sub">Messages et alertes de votre activité</span></span><span class="chev">›</span></button>
-        <button class="list-row" onclick="openDetail('Commandes','Suivre, confirmer et expédier les commandes')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M8 7l4 5 4-5"/></svg></span><span><span class="list-title">Commandes</span><br><span class="list-sub">Suivre, confirmer et expédier les commandes</span></span><span class="chev">›</span></button>
-        <button class="list-row" onclick="openDetail('Devis','Consulter et répondre aux demandes de devis')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span><span class="list-title">Devis</span><br><span class="list-sub">Consulter et répondre aux demandes de devis</span></span><span class="chev">›</span></button>
-        <button class="list-row" onclick="openDetail('Documents','Factures, avoirs et bons de livraison')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6"/></svg></span><span><span class="list-title">Documents</span><br><span class="list-sub">Factures, avoirs et bons de livraison</span></span><span class="chev">›</span></button>
-        <button class="list-row" onclick="openDetail('Pilotage','Chiffre d’affaires, stocks et audience')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V4M19 19v-7"/></svg></span><span><span class="list-title">Pilotage</span><br><span class="list-sub">Chiffre d’affaires, stocks et audience</span></span><span class="chev">›</span></button>
-        <button class="list-row" onclick="openDetail('Abonnement','Offres, factures et utilisation')"><span class="avatar"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 11h18"/></svg></span><span><span class="list-title">Abonnement</span><br><span class="list-sub">Offres, factures et utilisation</span></span><span class="chev">›</span></button>
-      </div>
-      <button class="logout" onclick="toast('Déconnexion (démo)')">← Se déconnecter</button>
-      <div id="detail" style="display:none;margin-top:16px" class="card"></div>
-    </section>
-  </main>
-  <nav aria-label="Navigation principale">
-    <button class="nav-item active" data-tab="feed"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-7h6v7"/></svg>Le fil</button>
-    <button class="nav-item" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>Découvrir</button>
-    <button class="nav-item" data-tab="publish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Publier</button>
-    <button class="nav-item" data-tab="network"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg>Réseau</button>
-    <button class="nav-item" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10H4z"/><path d="M9 20v-6h6v6"/></svg>Ma vitrine</button>
-  </nav>
-  <div class="toast" id="toast"></div>
+</head><body>
+<div id="login" class="login"><div class="card"><div class="brand">CommerceNet</div><p class="sub">CommerceNet — la vitrine sociale du commerce de proximité et de gros. Ici, on se fait connaître avant de vendre. Données enregistrées uniquement sur cet appareil.</p><p class="sub"><b>Essayez sans compte :</b> choisissez un profil ci-dessous.</p><button class="btn full" onclick="enterDemo('commercant')">Entrer comme commerçant — Maison Léa</button><p></p><button class="btn alt full" onclick="enterDemo('grossiste')">Entrer comme grossiste — Sud Distribution</button><p class="sub" style="margin-top:16px">Version de démonstration : API, paiement et envoi d’e-mails ne sont pas branchés.</p></div></div>
+<div id="app" class="app"><aside class="side"><div class="brand">CommerceNet</div><p class="sub" style="color:#9dd9c6;margin:6px 0 0">Espace commerçant</p><nav><button data-tab="fil" class="on" onclick="go('fil')">Le fil</button><button data-tab="marche" onclick="go('marche')">Découvrir</button><button class="create" onclick="openComposer()" aria-label="Créer">+</button><button data-tab="reseau" onclick="go('reseau')">Réseau</button><button data-tab="compte" onclick="go('compte')">Ma vitrine</button></nav></aside>
+<main class="main"><div class="top"><div><div id="orgName" class="brand" style="font-size:21px"></div><div id="who" class="muted"></div></div><div class="row"><span class="pill">Démonstration locale</span><button class="btn alt" onclick="notify()">♥</button></div></div>
+<div id="flash"></div>
+<section id="fil" class="section on"><div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,#eef0ff,#fff)"><div class="row between wrap"><div><span class="pill">Réseau social du commerce</span><h1 style="margin:10px 0 4px;font-size:26px">Faire connaître votre commerce avant tout</h1><p class="sub" style="margin:0">Produits, nouveautés, PLV, zones promo, mises en avant et animations du point de vente.</p></div><button class="btn" onclick="document.getElementById('postText').focus()">Mettre en avant</button></div></div>
+<div class="muted" style="font-weight:700;margin-bottom:8px">À la une · vitrines et arrivages du jour</div><div class="stories" id="stories" aria-label="Stories des commerçants"></div>
+<div class="card"><h2>Mettre en avant mon commerce</h2><div class="row wrap"><select id="postType" style="max-width:190px"><option>Produit</option><option>Nouveauté</option><option>Offre</option><option>PLV</option><option>Animation</option><option>Exposition</option></select><select id="postProduct" style="max-width:230px"></select></div><textarea id="postText" rows="3" style="margin-top:10px" placeholder="Présentez un produit, une PLV, une mise en avant, une animation ou une exposition…"></textarea><div class="row wrap" style="margin-top:10px"><label class="btn alt" for="postPhoto">Ajouter une photo</label><input id="postPhoto" type="file" accept="image/*" onchange="pickPhoto(this)" style="display:none"><span id="photoName" class="muted">Photo optionnelle — JPG ou PNG</span><img id="photoPrev" class="photoprev" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Aperçu de la photo"></div><div class="row between wrap" style="margin-top:10px"><span class="muted">Le fil reste social : réactions, commentaires, partage et enregistrement. Pas de bouton de commande obligatoire.</span><button class="btn" onclick="publish()">Publier</button></div></div>
+<div class="filters" id="feedFilters"></div><div class="card"><h2>Le fil des commerçants</h2><div id="feed"></div></div></section>
+<section id="marche" class="section"><div class="card"><div class="row between wrap"><h2 style="margin:0">Découvrir</h2><div class="row wrap"><button class="btn alt" onclick="go('commandes')">Mes commandes <span id="cartCount">0</span></button><button class="btn red" onclick="clearCart()">Vider le panier</button></div></div><div class="row wrap" style="margin-top:14px"><input id="search" class="input" style="max-width:340px" placeholder="Rechercher un produit…" oninput="render()"><select id="cat" style="max-width:200px" onchange="render()"><option value="Tous">Toutes catégories</option><option>Boulangerie</option><option>Épicerie</option><option>Fromagerie</option><option>Fleurs</option></select><button class="btn" onclick="checkout()">Passer la commande</button></div></div><div id="products" class="grid" style="margin-top:16px"></div></section>
+<section id="reseau" class="section"><div class="card"><h2>Demandes partenaires</h2><p class="sub">Publiez un besoin : les commerçants de votre secteur peuvent répondre.</p><div class="row wrap"><input id="reqTitle" class="input" style="max-width:360px" placeholder="Ex. recherche fournisseur de farine bio"><button class="btn" onclick="addRequest()">Publier la demande</button></div></div><div id="requests" class="grid" style="margin-top:16px"></div></section>
+<section id="commandes" class="section"><div class="card"><div class="row between"><h2 style="margin:0">Mes commandes</h2><button class="btn alt" onclick="render()">Actualiser</button></div><div id="orders"></div></div></section>
+<section id="compte" class="section"><div class="card"><h2>Sécurité du compte</h2><div class="grid"><div><div class="muted">Double authentification</div><b>activée</b></div><div><div class="muted">Codes de secours restants</div><b>8</b></div><div><div class="muted">Dernière connexion</div><b id="lastLogin"></b></div></div></div><div class="card" style="margin-top:16px"><h2>Mes données</h2><p class="sub">Téléchargez vos données de démonstration au format JSON.</p><button class="btn" onclick="exportData()">Exporter en JSON</button></div><div class="card" style="margin-top:16px;border-color:#fecaca"><h2 style="color:#b91c1c">Réinitialiser la démonstration</h2><p class="sub">Efface toutes les modifications locales et remet le jeu de démonstration.</p><button class="btn red" onclick="resetDemo()">Réinitialiser</button></div></section>
+</main></div>
+<div id="storyView" role="dialog" aria-modal="true" aria-label="Story">
+  <div class="sv-bars"><i><b id="svBar"></b></i></div>
+  <div class="sv-head"><div class="ava" id="svAv"></div><div><div class="sv-name" id="svName"></div><div class="sv-tag" id="svTag"></div></div><button class="sv-close" aria-label="Fermer la story" onclick="closeStory()">×</button></div>
+  <div class="sv-body"><img class="sv-img" id="svImg" alt="Story"><div class="sv-cap"><span id="svCap"></span><br><button class="btn alt" onclick="storyToPost()">Voir la publication</button></div></div>
 </div>
 <script>
-const titles={feed:'Le fil',search:'Découvrir',publish:'Publier',network:'Réseau',profile:'Ma vitrine'};
-const searchData=[
- {s:'Produits',items:[{icon:'box',title:'Savon surgras lait d’avoine',sub:'Atelier Nord'},{icon:'box',title:'Bougie cire d’abeille',sub:'Maison Léa'}]},
- {s:'Boutiques',items:[{icon:'store',title:'Atelier Nord',sub:'Lille'},{icon:'store',title:'Maison Léa',sub:'Nantes'}]},
- {s:'Organisations',items:[{icon:'store',title:'Maison Léa ✓',sub:'Organisation vérifiée'},{icon:'store',title:'Atelier Nord',sub:'Organisation'}]}
-];
-const icons={box:'<path d="M4 8l8-4 8 4v10l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v10"/>',store:'<path d="M5 10h14v9H5z"/><path d="M8 10c0-5 8-5 8 0"/><path d="M3 20h18"/>'};
-function renderSearch(list){
- const root=document.getElementById('results');
- if(!list.length){root.innerHTML='<div class="empty"><div class="avatar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div><h2>Aucun résultat</h2><p>Essayez un autre mot-clé.</p></div>';return;}
- root.innerHTML=list.map(sec=>'<div class="eyebrow">'+sec.s+'</div><div class="list-card">'+sec.items.map(it=>'<div class="list-row"><span class="avatar"><svg viewBox="0 0 24 24">'+icons[it.icon]+'</svg></span><span><span class="list-title">'+it.title+'</span><br><span class="list-sub">'+it.sub+'</span></span><span class="chev">›</span></div>').join('')+'</div>').join('');
+var KEY='commercenet-demo-v5'; var pendingPhoto=''; var S=null; var current='fil'; var feedFilter='Tout'; var commentingId=null; var storyTimer=null;
+function seed(){return {
+ user:{name:'Camille Martin',role:'commerçant'},org:{name:'Maison Léa',city:'Nantes'},lastLogin:new Date().toLocaleString('fr-FR'),
+ products:[
+  {id:1,name:'Pain au levain signature',cat:'Boulangerie',price:4.5,stock:18,shop:'Maison Léa',desc:'Pain de campagne au levain naturel, farine T65 bio de Loire-Atlantique. Cuit à 6 h 30.',img:'img/pain.jpg'},
+  {id:2,name:'Confiture de fraises de Loire',cat:'Épicerie',price:6.9,stock:14,shop:'Maison Léa',desc:'Pot 250 g, cuisson artisanale au chaudron, morceaux de fraises.',img:'img/confiture.jpg'},
+  {id:3,name:'Plateau de fromages fermiers',cat:'Fromagerie',price:18.5,stock:8,shop:'Fromagerie du Port',desc:'Comté 18 mois, brie de Meaux et chèvre frais. Pour 2 à 3 personnes.',img:'img/fromages.jpg'},
+  {id:4,name:'Bouquet de saison',cat:'Fleurs',price:24,stock:10,shop:'Atelier Fleuri',desc:'Renoncules, tulipes, eucalyptus et fleurs sauvages, papier kraft.',img:'img/fleurs.jpg'},
+  {id:5,name:'Farine T65 bio',cat:'Épicerie',price:1.8,stock:80,shop:'Sud Distribution',desc:'Sac 1 kg, meule de pierre, issue de céréales de Loire-Atlantique.',img:'img/plv.jpg'}
+ ],
+ posts:[
+  {id:1,author:'Maison Léa',badge:true,type:'Nouveauté',text:'☀️ 6 h 30 : la première fournée vient de sortir du four !\n\nNotre pain au levain signature est cuit ce matin : croûte croustillante, mie bien alvéolée et une pointe de noisette grâce à la farine T65 bio du Moulin de la Divatte.\n\n📍 18 rue des Orfèvres, Nantes\n🕖 Jusqu’à 13 h ou épuisement.\n\nPlutôt pain bien cuit ou plus doux ? Dites-nous en commentaire 😋',media:'img/pain.jpg',avatar:'img/pain.jpg',color:'#a4632a',place:'Nantes · Centre',likes:48,comments:3,commentsList:[{a:'Café du Coin',t:'Bonjour, pouvez-vous nous réserver 6 pains pour midi ?'},{a:'Maison Léa',t:'C’est noté ! Ils vous attendent derrière le comptoir.'},{a:'Nantes Gourmand',t:'La croûte est incroyable, passage prévu vers 9 h 😍'}],productId:1,saved:false},
+  {id:2,author:'Sud Distribution',badge:true,type:'PLV',text:'📦 Nouvelle PLV vitrine pour la farine T65 bio : présentoir kraft + chevalet de comptoir, prêt à poser dans votre boulangerie.\n\nKit complet offert pour toute commande de 10 sacs avant vendredi. Stock à Saint-Herblain, retrait ou livraison sur Nantes Métropole.',media:'img/plv.jpg',avatar:'img/plv.jpg',color:'#8a6a3b',place:'Grossiste · Saint-Herblain',likes:27,comments:2,commentsList:[{a:'Boulangerie des Quais',t:'Très joli rendu sur le comptoir, commande passée ce matin.'},{a:'Sud Distribution',t:'Merci ! Votre kit part aujourd’hui.'}],productId:5,saved:false},
+  {id:3,author:'Maison Léa',badge:true,type:'Offre',text:'🍓 Zone promo toute la semaine : -20 % sur la confiture de fraises de Loire !\n\nCueillies chez un producteur de Vallet, cuites au chaudron par petits lots. Idéale sur une tartine de pain au levain… ou une brioche perdue.\n\nPrix promo : 5,50 € au lieu de 6,90 € · jusqu’à dimanche.',media:'img/confiture.jpg',avatar:'img/confiture.jpg',color:'#b43a4a',place:'Offre valable en boutique',likes:36,comments:2,commentsList:[{a:'Élodie R.',t:'Je passe samedi, j’en prends deux pots !'},{a:'Maison Léa',t:'Avec plaisir Élodie, pensez à réserver par message.'}],productId:2,saved:false},
+  {id:4,author:'Atelier Fleuri',badge:true,type:'Produit',text:'🌷 Le bouquet de saison est arrivé !\n\nRenoncules, tulipes, eucalyptus et petites fleurs sauvages, noué à la main dans du papier kraft. Chaque bouquet est unique et composé avec les arrivages du mercredi matin.\n\nRetrait en boutique à Nantes ou livraison locale le jour même.',media:'img/fleurs.jpg',avatar:'img/fleurs.jpg',color:'#b05b72',place:'Nantes · Graslin',likes:54,comments:1,commentsList:[{a:'Camille Martin',t:'Superbe association de couleurs, bravo !'}],productId:4,saved:false},
+  {id:5,author:'Fromagerie du Port',badge:true,type:'Exposition',text:'🧀 Samedi 14 h–19 h : exposition-vente des fermes de Loire-Atlantique !\n\nTrois producteurs viennent à la boutique pour faire déguster leurs fromages : comté 18 mois, brie de Meaux fermier et chèvre frais. Planches et assiettes à composer sur place, café offert par le voisin.\n\nEntrée libre, venez nombreux !',media:'img/fromages.jpg',avatar:'img/fromages.jpg',color:'#c48a12',place:'Nantes · Place Graslin',likes:41,comments:2,commentsList:[{a:'Fromagerie du Port',t:'Il restera des planches à emporter, pensez à réserver 😉'},{a:'Camille Martin',t:'On sera deux samedi, hâte de goûter le comté !'}],productId:3,saved:false},
+  {id:6,author:'Atelier Fleuri',badge:true,type:'Animation',text:'✂️ Atelier gratuit « composer son bouquet de printemps » samedi à 10 h 30.\n\nJe montre comment associer les volumes, choisir trois couleurs et envelopper le bouquet. Places limitées à 8 personnes, inscriptions en commentaire ou en boutique.',media:'img/fleurs.jpg',avatar:'img/fleurs.jpg',color:'#507d61',place:'Atelier Fleuri · Nantes',likes:19,comments:1,commentsList:[{a:'Jeanne L.',t:'Je réserve une place pour ma fille et moi !'}],productId:4,saved:false}
+ ],
+ requests:[{id:1,title:'Recherche fournisseur de farine bio',org:'Maison Léa',city:'Nantes',status:'ouverte'}],orders:[],cart:[]};}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null;}if(!S)S=seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){flash('Stockage de l’appareil plein : retirez une publication avec photo ou réinitialisez la démo.',true);return false;}}
+function enterDemo(role){load();if(role==='grossiste'){S.user={name:'Thomas Bernard',role:'grossiste'};S.org={name:'Sud Distribution',city:'Bordeaux'};}else{S.user={name:'Camille Martin',role:'commerçant'};S.org={name:'Maison Léa',city:'Nantes'};}S.lastLogin=new Date().toLocaleString('fr-FR');save();document.getElementById('login').style.display='none';document.getElementById('app').classList.add('on');go('fil');}
+function go(tab){current=tab;if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0);document.querySelectorAll('.section').forEach(function(e){e.classList.toggle('on',e.id===tab);});document.querySelectorAll('.side nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});render();}
+function flash(msg,bad){var f=document.getElementById('flash');f.innerHTML='<div class="msg'+(bad?' err':'')+'">'+msg+'</div>';setTimeout(function(){if(f.innerHTML) f.innerHTML='';},3500);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function setTxt(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function render(){load();setTxt('orgName',S.org.name+' · '+S.org.city);setTxt('who',S.user.name+' — '+S.user.role);setTxt('postCount',S.posts.length);setTxt('prodCount',S.products.length);setTxt('ordCount',S.orders.length);var cc=S.cart.reduce(function(a,b){return a+b.qty;},0);setTxt('cartCount',cc);setTxt('lastLogin',S.lastLogin||'—');
+var feed=document.getElementById('feed');var list=S.posts.filter(function(p){return feedFilter==='Tout'||p.type===feedFilter;});feed.innerHTML=list.map(function(p){var prod=S.products.find(function(x){return x.id===p.productId;});var cs=p.commentsList||[];var med=(p.media||'');var isImg=med.indexOf('img/')===0||med.indexOf('data:image')===0;var av=p.avatar?'<img class="avatarimg" src="'+p.avatar+'" alt="">':'<div class="ava" style="width:42px;height:42px;font-size:13px;box-shadow:none;border:0;background:'+(p.color||'#3341d9')+'">'+esc(p.author.slice(0,2).toUpperCase())+'</div>';var mediaHtml=isImg?'<div class="media"><img src="'+med+'" alt="Publication de '+esc(p.author)+'"><span class="tag">'+esc(p.type||'Mise en avant')+'</span></div>':'<div class="media" style="display:flex;align-items:flex-end;padding:14px;height:220px;background:'+(p.media||'linear-gradient(135deg,#3341d9,#7c86ff)')+'"><span class="tag">'+esc(p.type||'Mise en avant')+'</span></div>';return '<article class="post"><div class="row between"><div class="row">'+av+'<div><b>'+esc(p.author)+'</b> <span class="badge">'+esc(p.type||'Produit')+'</span><div class="meta">Vérifié · '+esc(p.place||'Commerce de proximité')+'</div></div></div><button class="btn alt" onclick="savePost('+p.id+')">'+(p.saved?'Gardé':'Garder')+'</button></div>'+mediaHtml+'<p class="caption">'+esc(p.text).replace(/\n/g,'<br>')+'</p>'+(prod?'<button class="linkbtn" onclick="showProduct('+prod.id+')">Voir dans la vitrine · '+esc(prod.name)+' — '+prod.price.toFixed(2).replace('.',',')+' €</button>':'')+'<div class="postactions"><button class="btn alt" aria-pressed="'+(p.liked?'true':'false')+'" onclick="like('+p.id+')">'+(p.liked?'❤️ Coup de cœur':'Coup de cœur')+' · '+p.likes+'</button><button class="btn alt" onclick="commentPost('+p.id+')">Commenter · '+p.comments+'</button><button class="btn alt" onclick="sharePost()">Partager</button></div>'+((cs.length||commentingId===p.id)?'<div class="comments">'+cs.map(function(c){return '<div class="comment"><b>'+esc(c.a)+'</b> '+esc(c.t)+'</div>';}).join('')+(commentingId===p.id?'<div class="cform"><input id="cinput" class="input" placeholder="Votre commentaire…" onkeydown="if(event.key===\'Enter\')sendComment('+p.id+')"><button class="btn" onclick="sendComment('+p.id+')">Envoyer</button><button class="btn alt" onclick="cancelComment()">Annuler</button></div>':'')+'</div>':'')+'</article>';}).join('')||'<p class="muted">Aucune publication pour ce filtre.</p>';
+var fp=document.getElementById('feedFilters');if(fp)fp.innerHTML=['Tout','Produit','Nouveauté','Offre','PLV','Animation','Exposition'].map(function(f){return '<button class="'+(feedFilter===f?'on':'')+'" onclick="setFilter(\''+f+'\')">'+f+'</button>';}).join('');var ps=document.getElementById('postProduct');if(ps&&!ps.options.length){ps.innerHTML='<option value="">Aucun produit lié</option>'+S.products.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('');}
+var q=(document.getElementById('search').value||'').toLowerCase();var cat=document.getElementById('cat').value;var prods=S.products.filter(function(p){return (cat==='Tous'||p.cat===cat)&&(p.name+' '+p.desc+' '+p.shop).toLowerCase().indexOf(q)>=0;});document.getElementById('products').innerHTML=prods.map(function(p){return '<div class="prod"><div class="prodimg"><img src="'+(p.img||'')+'" alt="'+esc(p.name)+'"></div><div class="badge">'+esc(p.cat)+'</div><h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.shop)+' · stock '+p.stock+'</div><p class="sub">'+esc(p.desc)+'</p><div class="row between"><span class="price">'+p.price.toFixed(2).replace('.',',')+' €</span><button class="btn" onclick="addCart('+p.id+')">Ajouter</button></div></div>';}).join('')||'<p class="muted">Aucun produit.</p>';
+document.getElementById('requests').innerHTML=S.requests.map(function(r){return '<div class="card"><span class="pill">'+esc(r.status)+'</span><h3>'+esc(r.title)+'</h3><div class="muted">'+esc(r.org)+' · '+esc(r.city)+'</div><div class="row" style="margin-top:10px"><button class="btn alt" onclick="replyReq('+r.id+')">Répondre</button></div></div>';}).join('');
+document.getElementById('orders').innerHTML=S.orders.map(function(o){return '<div class="post"><div class="row between"><b>Commande '+esc(o.ref)+'</b><span class="pill">'+esc(o.status)+'</span></div><div class="muted">'+o.items.map(function(i){return esc(i.name)+' × '+i.qty;}).join(' · ')+'</div><div class="price">'+o.total.toFixed(2).replace('.',',')+' €</div><button class="btn alt" onclick="advance('+o.id+')">Faire avancer le statut</button></div>';}).join('')||'<p class="muted">Aucune commande pour le moment.</p>';renderStories();if(commentingId!==null){var ci=document.getElementById('cinput');if(ci)ci.focus();}}
+function setFilter(f){feedFilter=f;render();}function openComposer(){go('fil');setTimeout(function(){var t=document.getElementById('postText');if(t)t.focus();},60);}function pickPhoto(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  if(f.size>15000000){flash('Photo trop lourde : 15 Mo maximum.',true);input.value='';return;}
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1280, w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        if(w>max||h>max){var k=Math.min(max/w,max/h); w=Math.round(w*k); h=Math.round(h*k);}
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        var ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        var data=c.toDataURL('image/jpeg',0.82);
+        if(data.length>1500000){data=c.toDataURL('image/jpeg',0.62);}
+        applyPhoto(data,f.name);
+      }catch(e){fallbackPhoto(r.result,f);}
+    };
+    img.onerror=function(){fallbackPhoto(r.result,f);};
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
 }
-renderSearch(searchData);
-document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
- const tab=btn.dataset.tab;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===tab));
- document.getElementById('title').textContent=titles[tab];document.getElementById('main').scrollTop=0;
-}));
-document.getElementById('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');document.body.classList.toggle('light',!document.body.classList.contains('dark'));});
-let toastTimer; function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
-function toggleLike(btn){btn.classList.toggle('liked');const s=btn.querySelector('span');const n=Number(s.textContent);s.textContent=String(btn.classList.contains('liked')?n+1:Math.max(0,n-1));toast(btn.classList.contains('liked')?'Réaction envoyée':'Réaction retirée');}
-function sharePost(btn){const s=btn.querySelector('span');s.textContent=String(Number(s.textContent)+1);toast('Publication partagée');}
-document.getElementById('searchBtn').addEventListener('click',dofilter);document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')dofilter();});
-function dofilter(){const q=document.getElementById('q').value.trim().toLowerCase();const err=document.getElementById('searchError');if(q.length<2){err.style.display='block';return;}err.style.display='none';const list=searchData.map(sec=>({s:sec.s,items:sec.items.filter(it=>(it.title+' '+it.sub).toLowerCase().includes(q))})).filter(sec=>sec.items.length);renderSearch(list.length?list:searchData);}
-function openDetail(title,sub){const d=document.getElementById('detail');d.style.display='block';d.innerHTML='<div class="org">'+title+'</div><p style="font-size:14px;color:var(--muted);line-height:1.45;margin:8px 0 0">'+sub+'</p><p style="font-size:14px;line-height:1.45;margin:10px 0 0">Écran de démonstration : les données sont locales sur cet appareil.</p>';d.scrollIntoView({behavior:'smooth',block:'center'});}
-</script>
-</body>
-</html>
+function fallbackPhoto(data,f){
+  if(String(data).length>1500000){flash('Cette photo ne peut pas être compressée sur cet appareil : choisissez une autre image.',true);var inp=document.getElementById('postPhoto');if(inp)inp.value='';return;}
+  applyPhoto(data,f.name);
+}
+function applyPhoto(data,name){
+  pendingPhoto=data;
+  var pv=document.getElementById('photoPrev'); if(pv){pv.src=pendingPhoto; pv.style.display='block';}
+  var pn=document.getElementById('photoName'); if(pn) pn.textContent='Photo prête : '+name;
+  flash('Photo ajoutée à la publication. Écrivez un texte puis appuyez sur Publier.');
+}
+function showProduct(id){var p=S.products.find(function(x){return x.id===id;});if(!p)return;flash(p.name+' — '+p.price.toFixed(2).replace('.',',')+' € · '+p.shop+' · stock '+p.stock);go('marche');setTimeout(function(){var q=document.getElementById('search');if(q){q.value=p.name;render();}},250);}
+function publish(){
+  var t=document.getElementById('postText').value.trim();
+  if(!t&&!pendingPhoto){flash('Écrivez un texte ou ajoutez une photo avant de publier.',true);return;}
+  var ty=document.getElementById('postType').value;
+  var pid=Number(document.getElementById('postProduct').value)||null;
+  var colors={'Produit':'linear-gradient(135deg,#3341d9,#7c86ff)','Nouveauté':'linear-gradient(135deg,#f6d365,#fda085)','Offre':'linear-gradient(135deg,#f857a6,#ff5858)','PLV':'linear-gradient(135deg,#667eea,#764ba2)','Animation':'linear-gradient(135deg,#11998e,#38ef7d)','Exposition':'linear-gradient(135deg,#14172b,#434a7a)'};
+  var hadPhoto=!!pendingPhoto;
+  S.posts.unshift({id:Date.now(),author:S.org.name,badge:true,type:ty,text:t,media:pendingPhoto||colors[ty]||colors.Produit,avatar:null,color:'#3341d9',place:S.org.city,likes:0,comments:0,commentsList:[],productId:pid,saved:false});
+  if(!save()){S.posts.shift();return;}
+  pendingPhoto='';
+  document.getElementById('postText').value='';
+  var pp=document.getElementById('postPhoto'); if(pp) pp.value='';
+  var pv=document.getElementById('photoPrev'); if(pv){pv.style.display='none'; pv.src='';}
+  var pn=document.getElementById('photoName'); if(pn) pn.textContent='Photo optionnelle — JPG ou PNG';
+  feedFilter='Tout';
+  flash(hadPhoto?'Publication avec photo ajoutée au fil et aux stories.':'Publication ajoutée au fil.');
+  go('fil');
+  var f=document.getElementById('feed'); if(f&&f.scrollIntoView){try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
+}
+function commentPost(id){commentingId=id;render();var ci=document.getElementById('cinput');if(ci)ci.focus();}
+function cancelComment(){commentingId=null;render();}
+function sendComment(id){
+  var inp=document.getElementById('cinput'); var c=inp?inp.value.trim():'';
+  if(!c){flash('Écrivez votre commentaire avant d’envoyer.',true);return;}
+  var p=S.posts.find(function(x){return x.id===id;}); if(!p) return;
+  if(!p.commentsList) p.commentsList=[];
+  p.commentsList.push({a:S.user.name,t:c});
+  p.comments=(p.commentsList.length);
+  commentingId=null;
+  if(save())flash('Commentaire publié.');
+  render();
+}
+function like(id){var p=S.posts.find(function(x){return x.id===id;});if(!p)return;if(p.liked){p.likes=Math.max(0,p.likes-1);p.liked=false;}else{p.likes++;p.liked=true;}save();render();}
+function sharePost(){flash('Lien de la publication copié (démonstration).');}function savePost(id){var p=S.posts.find(function(x){return x.id===id;});if(!p)return;p.saved=!p.saved;save();render();}
+function addCart(id){var p=S.products.find(function(x){return x.id===id;});if(!p)return;var l=S.cart.find(function(x){return x.id===id;});if(l)l.qty++;else S.cart.push({id:p.id,name:p.name,price:p.price,qty:1});save();flash(p.name+' ajouté au panier.');render();}
+function clearCart(){S.cart=[];save();render();flash('Panier vidé.');}
+function checkout(){if(!S.cart.length){flash('Le panier est vide.',true);return;}var total=S.cart.reduce(function(a,i){return a+i.price*i.qty;},0);S.orders.unshift({id:Date.now(),ref:'CN-'+String(S.orders.length+1).padStart(4,'0'),status:'En préparation',items:S.cart,total:total});S.cart=[];save();flash('Commande créée dans vos commandes.');go('commandes');}
+function advance(id){var o=S.orders.find(function(x){return x.id===id;});if(!o)return;var st=['En préparation','Prête','Expédiée','Livrée'];var i=st.indexOf(o.status);o.status=st[Math.min(st.length-1,i+1)];save();render();}
+function addRequest(){var t=document.getElementById('reqTitle').value.trim();if(!t){flash('Indiquez l’objet de la demande.',true);return;}S.requests.unshift({id:Date.now(),title:t,org:S.org.name,city:S.org.city,status:'ouverte'});save();document.getElementById('reqTitle').value='';flash('Demande publiée dans le réseau.');render();}
+function replyReq(id){var r=S.requests.find(function(x){return x.id===id;});if(r){r.status='réponse envoyée';save();render();flash('Réponse enregistrée pour « '+r.title+' ».');}}
+function exportData(){var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='commercenet-donnees-demo.json';a.click();URL.revokeObjectURL(a.href);}
+function resetDemo(){pendingPhoto='';if(!confirm('Réinitialiser toutes les données de démonstration ?'))return;localStorage.removeItem(KEY);load();save();flash('Démonstration réinitialisée.');go('fil');}
+function notify(){flash('3 nouvelles notifications : j’aime, commentaire et nouveau contact.');}
+function renderStories(){
+  var el=document.getElementById('stories'); if(!el) return;
+  var list=S.posts.filter(function(p){return p.media&&(p.media.indexOf('img/')===0||p.media.indexOf('data:image')===0);}).slice(0,8);
+  el.innerHTML='<button class="story add" onclick="openComposer()"><div class="ava">+</div><span>Votre story</span></button>'+list.map(function(p){
+    return '<button class="story" onclick="openStory('+p.id+')"><div class="ava" style="background:url(\''+p.media+'\') center/cover"></div><span>'+esc(p.type||'Story')+'</span></button>';
+  }).join('');
+}
+function openStory(id){
+  var p=S.posts.find(function(x){return x.id===id;}); if(!p) return;
+  var ov=document.getElementById('storyView');
+  document.getElementById('svImg').src=p.media;
+  document.getElementById('svName').textContent=p.author;
+  document.getElementById('svTag').textContent=(p.type||'Story')+' · '+Math.max(1,Math.round((p.commentsList||[]).length+p.likes/10))+' interactions';
+  var av=document.getElementById('svAv'); av.style.background='url(\''+(p.avatar||p.media)+'\') center/cover';
+  document.getElementById('svCap').textContent=p.text.replace(/\n+/g,' ').slice(0,170)+((p.text||'').length>170?'…':'');
+  ov.dataset.post=id; ov.classList.add('on');
+  var bar=document.getElementById('svBar'); bar.style.transition='none'; bar.style.width='0%';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.transition='width 7s linear'; bar.style.width='100%';});});
+  clearTimeout(storyTimer); storyTimer=setTimeout(closeStory,7000);
+}
+function closeStory(){var ov=document.getElementById('storyView'); if(ov)ov.classList.remove('on'); clearTimeout(storyTimer);}
+function storyToPost(){
+  var ov=document.getElementById('storyView'); var id=Number(ov.dataset.post); closeStory();
+  var p=S.posts.find(function(x){return x.id===id;}); if(!p) return;
+  if(p.type) feedFilter=p.type; else feedFilter='Tout';
+  go('fil');
+  setTimeout(function(){var f=document.getElementById('feed'); if(f&&f.scrollIntoView){try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}},80);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeStory();});
+enterDemo('commercant');</script></body></html>

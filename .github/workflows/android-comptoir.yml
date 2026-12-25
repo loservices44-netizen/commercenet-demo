@@ -1,0 +1,38 @@
+name: Android Comptoir APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Décompresser la source Android
+        run: |
+          rm -rf android-webview
+          unzip -q android-webview.zip -d .
+          test -f android-webview/app/src/main/assets/index.html
+      - name: Construire l'APK release signé
+        working-directory: android-webview
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Vérifier l'APK
+        run: |
+          ls -lh android-webview/app/build/outputs/apk/release/app-release.apk
+          test -s android-webview/app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commercenet-comptoir-apk
+          path: android-webview/app/build/outputs/apk/release/app-release.apk
+          retention-days: 7

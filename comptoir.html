@@ -239,6 +239,20 @@ img{max-width:100%;display:block}
 
 @media(max-width:420px){.topbar .brand-copy{display:none}}
 
+/* bordures mobiles : zones sûres et confinement du dock */
+html{overflow-x:hidden}
+body{overflow-x:clip;max-width:100%}
+.onboard{padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.modal{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(max-width:959px){
+  .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+  .content{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+  .dock{left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));padding:7px 6px}
+  .dock button{flex:1 1 0;min-width:0;padding:8px 3px;font-size:9px;letter-spacing:-.01em}
+  .dock button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .notif-panel{top:calc(62px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+}
+
 </style>
 </head>
 <body>

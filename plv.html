@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px #14172b0d}
 .pad{padding:16px}
 .stack{display:grid;gap:12px}
-.muted{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tag{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 11px 3px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
 .badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600}
@@ -65,7 +65,8 @@ textarea.field{min-height:96px;resize:vertical}
 .sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px 24px;max-height:92vh;overflow:auto}
 .sheet h2{font-size:20px;font-weight:800;overflow-wrap:anywhere;padding-right:44px}
 .sheet .close{float:right;background:var(--soft);border:0;border-radius:999px;min-width:44px;min-height:44px;font-size:16px}
-.defs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:12px 0}
+.defs{display:grid;grid-template-columns:1fr;gap:10px 14px;margin:12px 0}
+@media(min-width:560px){.defs{grid-template-columns:1fr 1fr}}
 .defs dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .defs dd{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}
 .counter{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
@@ -83,10 +84,11 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
   </div>
 </header>
 <div class="banner"><div><b>Démonstration locale.</b> Tout est enregistré sur cet appareil, aucune requête externe, aucun serveur. Les règles reproduites sont celles du lot B-002 : stock, acceptation, refus, annulation, une seule demande en attente par PLV.</div></div>
+<div class="banner" style="margin-top:10px"><div style="background:#fff;border:1px solid var(--line);color:var(--ink)"><label class="flabel" for="dept" style="margin:0 0 6px">Ma boutique — département</label><select class="field" id="dept"></select></div></div>
 <div class="wrap">
   <div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
-  <div id="flash" role="status" aria-live="polite" class="stack" style="margin-top:12px"></div>
-  <main id="view" class="stack" style="margin-top:12px"></main>
+  <div id="flash" aria-live="polite" class="stack" style="margin-top:12px"></div>
+  <main id="view" class="stack" style="margin-top:12px" role="tabpanel"></main>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sheet" id="sheet"></div></div>
 <footer><span>CommerceNet · module PLV · démonstration</span><button type="button" class="linkbtn" id="reset">Réinitialiser les données</button></footer>
@@ -96,18 +98,19 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
   var SECTEURS=['Charcuterie','Boulangerie','Épicerie','Cave','Fleuriste','Fromagerie','Primeur','Restaurant'];
   var FORMATS=['Affiche A3','Affiche A4','Stop-rayon','Chevalet','Présentoir','Vitrophanie','Kakémono'];
   var VISUELS={'Affiche A3':'🖼️','Affiche A4':'📄','Stop-rayon':'🚧','Chevalet':'📋','Présentoir':'🧱','Vitrophanie':'🪟','Kakémono':'🎏'};
+  var DEPTS=[['44','Loire-Atlantique (44)'],['49','Maine-et-Loire (49)'],['85','Vendée (85)'],['56','Morbihan (56)'],['35','Ille-et-Vilaine (35)'],['72','Sarthe (72)']];
   var etat={role:'commercant',tab:'catalogue',data:null,filtre:'Tous',flash:'',errDemande:null,lastFocus:null};
 
   function seed(){
     var now=Date.now();
     return {
       plv:[
-        {id:'p1',mien:false,titre:'Vitrine fêtes — charcuterie',secteur:'Charcuterie',format:'Affiche A3',emplacement:'Vitrine, face rue',dimensions:'297 × 420 mm',prix:'Offerte',conditions:'Zone de prix effaçable, visuel fourni',periode:'du 15 au 31 décembre',zones:'Nantes et 30 km',quantite:40,restant:28,fournisseur:'Maison Lelièvre',ville:'Nantes',description:'Affiche vitrine, photo planche apéritive.',cree:now-172800000},
-        {id:'p2',mien:false,titre:'Stop-rayon promo -20 %',secteur:'Épicerie',format:'Stop-rayon',emplacement:'Linéaire, bord de rayon',dimensions:'210 × 70 mm',prix:'0,40 € l’unité',conditions:'Gratuit dès 20 exemplaires',periode:'janvier',zones:'Nantes et 20 km',quantite:120,restant:120,fournisseur:'Conserverie du Marais',ville:'Nantes',description:'Stop-rayon kraft, impression recto, encoche standard.',cree:now-86400000},
-        {id:'p3',mien:false,titre:'Chevalet dégustation',secteur:'Cave',format:'Chevalet',emplacement:'Comptoir de dégustation',dimensions:'105 × 148 mm',prix:'Offerte',conditions:'Recto verso, carton 3 mm',periode:'permanent',zones:'Rezé et 15 km',quantite:25,restant:9,fournisseur:'Domaine des Aulnes',ville:'Rezé',description:'Chevalet de comptoir pour les dégustations.',cree:now-18000000},
-        {id:'p4',mien:true,titre:'Affiche marché de Noël',secteur:'Charcuterie',format:'Affiche A4',emplacement:'Entrée de boutique',dimensions:'210 × 297 mm',prix:'Offerte',conditions:'Visière plastique fournie',periode:'du 20 décembre au 5 janvier',zones:'Nantes ouest et 25 km',quantite:60,restant:45,fournisseur:'Ma maison',ville:'Nantes',description:'Affiche du marché de Noël, dates et horaires modifiables.',cree:now-7200000},
-        {id:'p5',mien:false,titre:'Vitrophanie soldes d’hiver',secteur:'Fleuriste',format:'Vitrophanie',emplacement:'Baie vitrée',dimensions:'600 × 800 mm',prix:'Offerte',conditions:'Pose par le commerçant',periode:'janvier',zones:'Nantes et 40 km',quantite:30,restant:0,fournisseur:'Atelier Verrier',ville:'Nantes',description:'Vitrophanie adhésive repositionnable.',cree:now-259200000},
-        {id:'p6',mien:false,titre:'Kakémono foire aux vins',secteur:'Cave',format:'Kakémono',emplacement:'Allée centrale',dimensions:'850 × 2000 mm',prix:'25 €',conditions:'Prêt avec caution',periode:'terminée',zones:'Loire-Atlantique',quantite:10,restant:4,fournisseur:'Cave du Port',ville:'Nantes',description:'Kakémono sur structure alu, prêt à exposer.',cree:now-604800000,terminee:true}
+        {id:'p1',dep:['44'],mien:false,titre:'Vitrine fêtes — charcuterie',secteur:'Charcuterie',format:'Affiche A3',emplacement:'Vitrine, face rue',dimensions:'297 × 420 mm',prix:'Offerte',conditions:'Zone de prix effaçable, visuel fourni',periode:'du 15 au 31 décembre',zones:'Nantes et 30 km',quantite:40,restant:28,fournisseur:'Maison Lelièvre',ville:'Nantes',description:'Affiche vitrine, photo planche apéritive.',cree:now-172800000},
+        {id:'p2',dep:['85'],mien:false,titre:'Stop-rayon promo -20 %',secteur:'Épicerie',format:'Stop-rayon',emplacement:'Linéaire, bord de rayon',dimensions:'210 × 70 mm',prix:'0,40 € l’unité',conditions:'Gratuit dès 20 exemplaires',periode:'janvier',zones:'Nantes et 20 km',quantite:120,restant:120,fournisseur:'Conserverie du Marais',ville:'Nantes',description:'Stop-rayon kraft, impression recto, encoche standard.',cree:now-86400000},
+        {id:'p3',dep:['44'],mien:false,titre:'Chevalet dégustation',secteur:'Cave',format:'Chevalet',emplacement:'Comptoir de dégustation',dimensions:'105 × 148 mm',prix:'Offerte',conditions:'Recto verso, carton 3 mm',periode:'permanent',zones:'Rezé et 15 km',quantite:25,restant:9,fournisseur:'Domaine des Aulnes',ville:'Rezé',description:'Chevalet de comptoir pour les dégustations.',cree:now-18000000},
+        {id:'p4',dep:['44','49'],mien:true,titre:'Affiche marché de Noël',secteur:'Charcuterie',format:'Affiche A4',emplacement:'Entrée de boutique',dimensions:'210 × 297 mm',prix:'Offerte',conditions:'Visière plastique fournie',periode:'du 20 décembre au 5 janvier',zones:'Nantes ouest et 25 km',quantite:60,restant:45,fournisseur:'Ma maison',ville:'Nantes',description:'Affiche du marché de Noël, dates et horaires modifiables.',cree:now-7200000},
+        {id:'p5',dep:['44'],mien:false,titre:'Vitrophanie soldes d’hiver',secteur:'Fleuriste',format:'Vitrophanie',emplacement:'Baie vitrée',dimensions:'600 × 800 mm',prix:'Offerte',conditions:'Pose par le commerçant',periode:'janvier',zones:'Nantes et 40 km',quantite:30,restant:0,fournisseur:'Atelier Verrier',ville:'Nantes',description:'Vitrophanie adhésive repositionnable.',cree:now-259200000},
+        {id:'p6',dep:['44'],mien:false,titre:'Kakémono foire aux vins',secteur:'Cave',format:'Kakémono',emplacement:'Allée centrale',dimensions:'850 × 2000 mm',prix:'25 €',conditions:'Prêt avec caution',periode:'terminée',zones:'Loire-Atlantique',quantite:10,restant:4,fournisseur:'Cave du Port',ville:'Nantes',description:'Kakémono sur structure alu, prêt à exposer.',cree:now-604800000,terminee:true}
       ],
       demandes:[
         {id:'d1',plvId:'p4',titre:'Affiche marché de Noël',quantite:6,message:'Pour la vitrine de la rue haute.',acheteur:'Cave du Port',mienne:false,pourMoi:true,statut:'en_attente',cree:now-3600000},
@@ -116,7 +119,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       ]
     };
   }
-  function load(){ try{ var raw=localStorage.getItem(KEY); etat.data=raw?JSON.parse(raw):seed(); }catch(e){ etat.data=seed(); } if(!etat.data||!etat.data.plv){ etat.data=seed(); } }
+  function load(){ try{ var raw=localStorage.getItem(KEY); etat.data=raw?JSON.parse(raw):seed(); }catch(e){ etat.data=seed(); } if(!etat.data||!etat.data.plv){ etat.data=seed(); } if(!etat.data.boutique){ etat.data.boutique={departement:'44'}; } }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(etat.data)); }catch(e){} }
   function byId(id){ return etat.data.plv.filter(function(p){return p.id===id;})[0]||null; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
@@ -126,7 +129,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
     if(s==='annulee') return '<span class="badge">Annulée</span>';
     return '<span class="badge warn">En attente</span>';
   }
+  function horsZone(p){ return etat.role==='commercant' && p.dep && p.dep.indexOf(etat.data.boutique.departement)<0; }
   function etatPlv(p){
+    if(horsZone(p)) return {txt:'Hors zone',cls:'badge warn',libre:false,hors:true};
     if(p.terminee) return {txt:'Terminée',cls:'badge',libre:false};
     if(p.restant<=0) return {txt:'Épuisée',cls:'badge err',libre:false};
     return {txt:p.restant+' disponible'+(p.restant>1?'s':''),cls:'badge ok',libre:true};
@@ -153,7 +158,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
         +'<div class="meta">'+esc(p.fournisseur)+' · '+esc(p.ville)+'</div>'
         +'<div class="meta">'+esc(p.format)+' · '+esc(p.periode)+'</div>'
         +'<div class="row"><span class="tag">'+esc(p.secteur)+'</span><span class="'+e.cls+'">'+e.txt+'</span></div>'
-        +'<div class="row"><button type="button" class="btn primary small" data-open="'+p.id+'" '+(e.libre?'':'disabled')+'>'+ (e.libre?'Voir et demander':'Indisponible') +'</button></div>'
+        +'<div class="row"><button type="button" class="btn primary small" data-open="'+p.id+'" '+(e.libre?'':'disabled')+'>'+ (e.libre?'Voir et demander':(e.hors?'Hors zone':'Indisponible')) +'</button></div>'
         +'</div></div></article>';
     }).join('');
     return h;
@@ -218,8 +223,10 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       +'<button class="btn primary" type="submit">Publier la PLV</button>'
       +'</form>';
   }
+  function renderDept(){ var s=document.getElementById('dept'); if(!s||!s.innerHTML&&!s.options) return; s.innerHTML=DEPTS.map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>';}).join(''); s.value=etat.data.boutique.departement; }
   function render(){
-    tabs(); flash();
+    tabs(); flash(); renderDept();
+    var vw=document.getElementById('view'); if(vw&&vw.setAttribute) vw.setAttribute('aria-labelledby','tab-'+etat.tab);
     var v=document.getElementById('view');
     if(etat.tab==='catalogue') v.innerHTML=viewCatalogue();
     else if(etat.tab==='mes-demandes') v.innerHTML=viewMesDemandes();
@@ -231,6 +238,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
   }
   function openDetail(id){
     var p=byId(id); if(!p) return;
+    var hzMsg = horsZone(p) ? '<div class="alert warn" role="alert" style="margin-bottom:12px">Votre boutique (département '+esc(etat.data.boutique.departement)+') n’est pas dans la zone de diffusion de cette PLV ('+esc(p.zones || '—')+').</div>' : '';
     etat.lastFocus=document.activeElement;
     document.getElementById('sheet').innerHTML=
       '<button type="button" class="close" id="close" aria-label="Fermer">✕</button>'
@@ -244,14 +252,16 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       +'<div><dt>Période</dt><dd>'+esc(p.periode||'—')+'</dd></div>'
       +'<div><dt>Zones</dt><dd>'+esc(p.zones||'—')+'</dd></div>'
       +'<div><dt>Stock</dt><dd>'+p.restant+' unité'+(p.restant>1?'s':'')+' sur '+p.quantite+'</dd></div>'
+      +'<div><dt>Format</dt><dd>'+esc(p.format)+'</dd></div>'
       +'<div><dt>Secteur</dt><dd>'+esc(p.secteur)+'</dd></div>'
       +'</dl>'
-      +(p.description?'<p style="margin:0 0 12px;font-size:14px">'+esc(p.description)+'</p>':'')
+      +(p.description?'<p style="margin:0 0 12px;font-size:14px;overflow-wrap:anywhere">'+esc(p.description)+'</p>':'')
       +'<p class="muted" style="margin-bottom:12px">Stock disponible : '+p.restant+' unité'+(p.restant>1?'s':'')+'.</p>'
+      +hzMsg
       +'<div><label class="flabel" for="qte">Quantité demandée</label><input class="field" id="qte" type="number" min="1" step="1" inputmode="numeric" value="1"></div>'
       +'<div style="margin-top:12px"><label class="flabel" for="msg">Message au fournisseur</label><textarea class="field" id="msg" maxlength="1000" rows="3" placeholder="Facultatif"></textarea><div class="counter" id="msg-count">0 / 1000</div></div>'
       +'<div id="err" class="err" role="alert" hidden></div>'
-      +'<div class="row"><button type="button" class="btn primary" id="send">Envoyer la demande</button><button type="button" class="btn secondary" id="cancel">Annuler</button></div>';
+      +'<div class="row"><button type="button" class="btn primary" id="send" '+(horsZone(p)?'disabled':'')+'>Envoyer la demande</button><button type="button" class="btn secondary" id="cancel">Annuler</button></div>';
     var m=document.getElementById('modal'); m.classList.add('open'); document.body.classList.add('modal-open');
     document.getElementById('close').onclick=closeModal;
     document.getElementById('cancel').onclick=closeModal;

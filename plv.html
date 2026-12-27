@@ -94,11 +94,12 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
 <footer><span>CommerceNet · module PLV · démonstration</span><button type="button" class="linkbtn" id="reset">Réinitialiser les données</button></footer>
 <script>
 (function(){
-  var KEY='cn_plv_v2';
+  var KEY='cn_plv_v3';
   var SECTEURS=['Charcuterie','Boulangerie','Épicerie','Cave','Fleuriste','Fromagerie','Primeur','Restaurant'];
   var FORMATS=['Affiche A3','Affiche A4','Stop-rayon','Chevalet','Présentoir','Vitrophanie','Kakémono'];
   var VISUELS={'Affiche A3':'🖼️','Affiche A4':'📄','Stop-rayon':'🚧','Chevalet':'📋','Présentoir':'🧱','Vitrophanie':'🪟','Kakémono':'🎏'};
-  var DEPTS=[['44','Loire-Atlantique (44)'],['49','Maine-et-Loire (49)'],['85','Vendée (85)'],['56','Morbihan (56)'],['35','Ille-et-Vilaine (35)'],['72','Sarthe (72)']];
+  var DEPTS=[['','Code postal non renseigné'],['44','Loire-Atlantique (44)'],['49','Maine-et-Loire (49)'],['85','Vendée (85)'],['56','Morbihan (56)'],['35','Ille-et-Vilaine (35)'],['72','Sarthe (72)'],['69','Rhône (69)'],['38','Isère (38)'],['02','Aisne (02)']];
+  function depLabel(p){ if(!p.dep||!p.dep.length||p.dep.indexOf('*')>=0) return 'Toute la France'; return 'Départements : '+p.dep.join(', '); }
   var etat={role:'commercant',tab:'catalogue',data:null,filtre:'Tous',flash:'',errDemande:null,lastFocus:null};
 
   function seed(){
@@ -110,7 +111,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
         {id:'p3',dep:['44'],mien:false,titre:'Chevalet dégustation',secteur:'Cave',format:'Chevalet',emplacement:'Comptoir de dégustation',dimensions:'105 × 148 mm',prix:'Offerte',conditions:'Recto verso, carton 3 mm',periode:'permanent',zones:'Rezé et 15 km',quantite:25,restant:9,fournisseur:'Domaine des Aulnes',ville:'Rezé',description:'Chevalet de comptoir pour les dégustations.',cree:now-18000000},
         {id:'p4',dep:['44','49'],mien:true,titre:'Affiche marché de Noël',secteur:'Charcuterie',format:'Affiche A4',emplacement:'Entrée de boutique',dimensions:'210 × 297 mm',prix:'Offerte',conditions:'Visière plastique fournie',periode:'du 20 décembre au 5 janvier',zones:'Nantes ouest et 25 km',quantite:60,restant:45,fournisseur:'Ma maison',ville:'Nantes',description:'Affiche du marché de Noël, dates et horaires modifiables.',cree:now-7200000},
         {id:'p5',dep:['44'],mien:false,titre:'Vitrophanie soldes d’hiver',secteur:'Fleuriste',format:'Vitrophanie',emplacement:'Baie vitrée',dimensions:'600 × 800 mm',prix:'Offerte',conditions:'Pose par le commerçant',periode:'janvier',zones:'Nantes et 40 km',quantite:30,restant:0,fournisseur:'Atelier Verrier',ville:'Nantes',description:'Vitrophanie adhésive repositionnable.',cree:now-259200000},
-        {id:'p6',dep:['44'],mien:false,titre:'Kakémono foire aux vins',secteur:'Cave',format:'Kakémono',emplacement:'Allée centrale',dimensions:'850 × 2000 mm',prix:'25 €',conditions:'Prêt avec caution',periode:'terminée',zones:'Loire-Atlantique',quantite:10,restant:4,fournisseur:'Cave du Port',ville:'Nantes',description:'Kakémono sur structure alu, prêt à exposer.',cree:now-604800000,terminee:true}
+        {id:'p6',dep:['44'],mien:false,titre:'Kakémono foire aux vins',secteur:'Cave',format:'Kakémono',emplacement:'Allée centrale',dimensions:'850 × 2000 mm',prix:'25 €',conditions:'Prêt avec caution',periode:'terminée',fin:'20/12/2026',zones:'Loire-Atlantique',quantite:10,restant:4,fournisseur:'Cave du Port',ville:'Nantes',description:'Kakémono sur structure alu, prêt à exposer.',cree:now-604800000,terminee:true}
       ],
       demandes:[
         {id:'d1',plvId:'p4',titre:'Affiche marché de Noël',quantite:6,message:'Pour la vitrine de la rue haute.',acheteur:'Cave du Port',mienne:false,pourMoi:true,statut:'en_attente',cree:now-3600000},
@@ -129,12 +130,12 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
     if(s==='annulee') return '<span class="badge">Annulée</span>';
     return '<span class="badge warn">En attente</span>';
   }
-  function horsZone(p){ return etat.role==='commercant' && p.dep && p.dep.indexOf(etat.data.boutique.departement)<0; }
+  function horsZone(p){ if(etat.role!=='commercant') return false; var d=etat.data.boutique.departement; if(!d) return false; if(!p.dep||!p.dep.length||p.dep.indexOf('*')>=0) return false; return p.dep.indexOf(d)<0; }
   function etatPlv(p){
     if(horsZone(p)) return {txt:'Hors zone',cls:'badge warn',libre:false,hors:true};
-    if(p.terminee) return {txt:'Terminée',cls:'badge',libre:false};
+    if(p.terminee) return {txt:'Offre terminée le '+(p.fin||'—'),cls:'badge',libre:false};
     if(p.restant<=0) return {txt:'Épuisée',cls:'badge err',libre:false};
-    return {txt:p.restant+' disponible'+(p.restant>1?'s':''),cls:'badge ok',libre:true};
+    return {txt:'Disponible — '+p.restant+(p.restant>1?' unités':' unité'),cls:'badge ok',libre:true};
   }
   function tabs(){
     var t=etat.role==='commercant'?[['catalogue','Catalogue PLV'],['mes-demandes','Mes demandes']]:[['mes-plv','Mes PLV'],['demandes-recues','Demandes reçues'],['publier','Publier une PLV']];
@@ -218,6 +219,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       +'<div><label class="flabel" for="zones">Zones</label><input class="field" id="zones" placeholder="Ex. Nantes et 30 km"></div></div>'
       +'<div class="two"><div><label class="flabel" for="periode">Période</label><input class="field" id="periode" placeholder="Ex. janvier"></div>'
       +'<div><label class="flabel" for="ville">Ville</label><input class="field" id="ville" value="Nantes"></div></div>'
+      +'<div><label class="flabel" for="deps">Départements (deux chiffres séparés par une virgule ; vide ou * = toute la France)</label><input class="field" id="deps" placeholder="Ex. 44, 49"></div>'
       +'<div><label class="flabel" for="description">Description</label><textarea class="field" id="description" rows="3" placeholder="Papier, zone de prix effaçable…"></textarea></div>'
       +'<div id="form-err" class="err" role="alert" hidden></div>'
       +'<button class="btn primary" type="submit">Publier la PLV</button>'
@@ -238,7 +240,11 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
   }
   function openDetail(id){
     var p=byId(id); if(!p) return;
-    var hzMsg = horsZone(p) ? '<div class="alert warn" role="alert" style="margin-bottom:12px">Votre boutique (département '+esc(etat.data.boutique.departement)+') n’est pas dans la zone de diffusion de cette PLV ('+esc(p.zones || '—')+').</div>' : '';
+    var bq=etat.data.boutique.departement; var hzMsg='';
+    if(etat.role==='commercant'){
+      if(!bq) hzMsg='<div class="alert warn" role="alert" style="margin-bottom:12px">Code postal de votre organisation non renseigné : cette PLV ne peut pas être demandée.</div>';
+      else if(horsZone(p)) hzMsg='<div class="alert warn" role="alert" style="margin-bottom:12px">Cette PLV n’est pas proposée dans votre département ('+esc(bq)+').</div>';
+    }
     etat.lastFocus=document.activeElement;
     document.getElementById('sheet').innerHTML=
       '<button type="button" class="close" id="close" aria-label="Fermer">✕</button>'
@@ -250,18 +256,19 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       +'<div><dt>Prix</dt><dd>'+esc(p.prix||'—')+'</dd></div>'
       +'<div><dt>Conditions</dt><dd>'+esc(p.conditions||'—')+'</dd></div>'
       +'<div><dt>Période</dt><dd>'+esc(p.periode||'—')+'</dd></div>'
-      +'<div><dt>Zones</dt><dd>'+esc(p.zones||'—')+'</dd></div>'
+      +'<div><dt>Zones</dt><dd>'+esc(depLabel(p))+'</dd></div>'
       +'<div><dt>Stock</dt><dd>'+p.restant+' unité'+(p.restant>1?'s':'')+' sur '+p.quantite+'</dd></div>'
       +'<div><dt>Format</dt><dd>'+esc(p.format)+'</dd></div>'
       +'<div><dt>Secteur</dt><dd>'+esc(p.secteur)+'</dd></div>'
       +'</dl>'
       +(p.description?'<p style="margin:0 0 12px;font-size:14px;overflow-wrap:anywhere">'+esc(p.description)+'</p>':'')
-      +'<p class="muted" style="margin-bottom:12px">Stock disponible : '+p.restant+' unité'+(p.restant>1?'s':'')+'.</p>'
+      +'<p class="muted" style="margin-bottom:8px">Stock disponible : '+p.restant+' unité'+(p.restant>1?'s':'')+'.</p>'
+      +'<div class="row" style="margin-top:0;margin-bottom:12px"><span class="'+etatPlv(p).cls+'">'+etatPlv(p).txt+'</span></div>'
       +hzMsg
       +'<div><label class="flabel" for="qte">Quantité demandée</label><input class="field" id="qte" type="number" min="1" step="1" inputmode="numeric" value="1"></div>'
       +'<div style="margin-top:12px"><label class="flabel" for="msg">Message au fournisseur</label><textarea class="field" id="msg" maxlength="1000" rows="3" placeholder="Facultatif"></textarea><div class="counter" id="msg-count">0 / 1000</div></div>'
       +'<div id="err" class="err" role="alert" hidden></div>'
-      +'<div class="row"><button type="button" class="btn primary" id="send" '+(horsZone(p)?'disabled':'')+'>Envoyer la demande</button><button type="button" class="btn secondary" id="cancel">Annuler</button></div>';
+      +'<div class="row"><button type="button" class="btn primary" id="send" '+((hzMsg||p.restant<=0||p.terminee||p.mien)?'disabled':'')+'>Envoyer la demande</button><button type="button" class="btn secondary" id="cancel">Annuler</button></div>';
     var m=document.getElementById('modal'); m.classList.add('open'); document.body.classList.add('modal-open');
     document.getElementById('close').onclick=closeModal;
     document.getElementById('cancel').onclick=closeModal;
@@ -271,6 +278,11 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       var q=Number(document.getElementById('qte').value);
       var err=document.getElementById('err');
       if(!Number.isInteger(q)||q<1){ err.hidden=false; err.textContent='Indiquez une quantité entière d’au moins 1.'; return; }
+      if(p.mien){ err.hidden=false; err.textContent='Vous ne pouvez pas demander votre propre PLV'; return; }
+      if(p.terminee){ err.hidden=false; err.textContent='Offre terminée le '+(p.fin||'—'); return; }
+      if(p.restant<=0){ err.hidden=false; err.textContent='Épuisée'; return; }
+      if(!bq){ err.hidden=false; err.textContent='Code postal de votre organisation non renseigné : cette PLV ne peut pas être demandée.'; return; }
+      if(horsZone(p)){ err.hidden=false; err.textContent='Cette PLV n’est pas proposée dans votre département ('+bq+').'; return; }
       if(q>p.restant){ err.hidden=false; err.textContent='Quantité demandée supérieure au stock disponible ('+p.restant+').'; return; }
       var deja=etat.data.demandes.some(function(d){return d.plvId===p.id&&d.mienne&&d.statut==='en_attente';});
       if(deja){ err.hidden=false; err.textContent='Vous avez déjà une demande en attente pour cette PLV.'; return; }
@@ -294,6 +306,14 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
       else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
     }
   });
+  function parseDep(v){
+    var raw=String(v||'').trim(); if(!raw) return [];
+    var parts=raw.split(',').map(function(x){return x.trim();}).filter(Boolean);
+    if(parts.indexOf('*')>=0&&parts.length>1) return null;
+    var out=[]; var bad=false;
+    parts.forEach(function(p){ if(p==='*'){ out.push('*'); return; } if(!/^(0[1-9]|[1-8][0-9]|9[0-5])$/.test(p)) bad=true; else if(out.indexOf(p)<0) out.push(p); });
+    if(bad||out.length>101) return null; return out;
+  }
   function onPublier(e){
     e.preventDefault();
     var err=document.getElementById('form-err');
@@ -301,7 +321,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
     var q=Number(document.getElementById('quantite').value);
     if(titre.length<3){ err.hidden=false; err.textContent='Le titre doit contenir au moins 3 caractères.'; return; }
     if(!Number.isInteger(q)||q<1){ err.hidden=false; err.textContent='La quantité doit être un entier supérieur à 0.'; return; }
-    etat.data.plv.unshift({id:'p'+Date.now(),mien:true,titre:titre,secteur:document.getElementById('secteur').value,format:document.getElementById('format').value,
+    var dep=parseDep(document.getElementById('deps').value);
+    if(dep===null){ err.hidden=false; err.textContent='Départements invalides : deux chiffres de 01 à 95, ou * seul, sans mélange.'; return; }
+    etat.data.plv.unshift({id:'p'+Date.now(),dep:dep,mien:true,titre:titre,secteur:document.getElementById('secteur').value,format:document.getElementById('format').value,
       emplacement:document.getElementById('emplacement').value.trim(),dimensions:document.getElementById('dimensions').value.trim(),
       prix:document.getElementById('prix').value.trim()||'Offerte',conditions:document.getElementById('conditions').value.trim(),zones:document.getElementById('zones').value.trim()||'—',
       periode:document.getElementById('periode').value.trim()||'—',quantite:q,restant:q,fournisseur:'Ma maison',ville:document.getElementById('ville').value.trim()||'—',
@@ -327,6 +349,18 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
     else if(t.dataset.ref){ decide(t.dataset.ref,'refusee'); }
     else if(t.dataset.annul){ var d=etat.data.demandes.filter(function(x){return x.id===t.dataset.annul;})[0]; if(d&&d.statut==='en_attente'){ d.statut='annulee'; etat.flash='Demande annulée.'; save(); render(); } }
     else if(t.dataset.filtre){ etat.filtre=t.dataset.filtre; render(); }
+  });
+  document.addEventListener('change',function(e){ if(e.target&&e.target.id==='dept'){ etat.data.boutique.departement=e.target.value; save(); etat.flash=''; etat.errDemande=null; render(); } });
+  document.getElementById('tabs').addEventListener('keydown',function(e){
+    var keys=['ArrowLeft','ArrowRight','Home','End']; if(keys.indexOf(e.key)<0) return;
+    var btns=Array.prototype.slice.call(document.getElementById('tabs').querySelectorAll('[role="tab"]'));
+    var i=btns.indexOf(document.activeElement); if(i<0) return;
+    e.preventDefault(); var j=i;
+    if(e.key==='ArrowRight') j=(i+1)%btns.length;
+    if(e.key==='ArrowLeft') j=(i-1+btns.length)%btns.length;
+    if(e.key==='Home') j=0;
+    if(e.key==='End') j=btns.length-1;
+    btns[j].focus(); btns[j].click();
   });
   document.getElementById('reset').addEventListener('click',function(){
     if(!confirm('Effacer les PLV et demandes enregistrées sur cet appareil ?')) return;

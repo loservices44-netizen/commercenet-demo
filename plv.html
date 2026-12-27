@@ -327,7 +327,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:
     if(titre.length<3){ err.hidden=false; err.textContent='Le titre doit contenir au moins 3 caractères.'; return; }
     if(!Number.isInteger(q)||q<1){ err.hidden=false; err.textContent='La quantité doit être un entier supérieur à 0.'; return; }
     var dep=parseDep(document.getElementById('deps').value);
-    if(dep===null){ err.hidden=false; err.textContent='Départements invalides : deux chiffres de 01 à 95, ou * seul, sans mélange.'; return; }
+    if(dep===null){ err.hidden=false; err.textContent='Zones PLV invalides (départements à deux chiffres ou *)'; return; }
     etat.data.plv.unshift({id:'p'+Date.now(),dep:dep,mien:true,titre:titre,secteur:document.getElementById('secteur').value,format:document.getElementById('format').value,
       emplacement:document.getElementById('emplacement').value.trim(),dimensions:document.getElementById('dimensions').value.trim(),
       prix:document.getElementById('prix').value.trim()||'Offerte',conditions:document.getElementById('conditions').value.trim(),zones:document.getElementById('zones').value.trim()||'—',

@@ -4,278 +4,323 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CommerceNet — PLV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#14172b;--paper:#f4f5f9;--line:#e3e5ee;--brand:#3341d9;--deal:#e8462a;--muted:#5b6076;--soft:#eef0f7;--ok:#137a4b;--okbg:#e7f6ee;--warn:#8a5a00;--warnbg:#fdf3dc;--err:#b3261e;--errbg:#fdeceb}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+body.modal-open{overflow:hidden}
 h1,h2,h3,h4{margin:0;line-height:1.2}
 button{font:inherit;cursor:pointer}
-.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-size:18px;font-weight:800;letter-spacing:-.02em}
 .brand span{color:var(--brand)}
 .switch{display:flex;background:var(--soft);border-radius:999px;padding:3px}
-.switch button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--muted)}
-.switch button.on{background:var(--ink);color:#fff}
+.switch button{border:0;background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:600;color:var(--muted)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.switch button:focus-visible,.tabs button:focus-visible,.btn:focus-visible,.field:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:14px 16px 40px}
 .banner{max-width:760px;margin:10px auto 0;padding:0 16px}
 .banner div{background:var(--warnbg);color:#6d4700;border:1px solid #f0dcae;border-radius:12px;padding:10px 12px;font-size:12.5px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;max-width:760px;margin:0 auto}
-.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink)}
-.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px #14172b0d}
 .pad{padding:16px}
-.grid{display:grid;gap:12px}
+.stack{display:grid;gap:12px}
 .muted{color:var(--muted);font-size:13px}
 .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.tag{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;padding:3px 11px 3px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
-.tag.deal{background:var(--deal)}
-.badge{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;background:var(--soft);font-size:11.5px;font-weight:600}
+.tag{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 11px 3px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600}
 .badge.ok{background:var(--okbg);color:var(--ok)}
 .badge.warn{background:var(--warnbg);color:var(--warn)}
 .badge.err{background:var(--errbg);color:var(--err)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:14px;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:14px;background:#fff;color:var(--ink)}
 .btn.primary{background:var(--brand);color:#fff}
 .btn.secondary{border-color:var(--line)}
-.btn.ghost{background:transparent;color:var(--brand);padding:0 8px}
-.btn.small{height:34px;padding:0 12px;font-size:13px}
+.btn.small{min-height:44px;padding:0 12px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.field{width:100%;min-height:42px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}
-.field:focus-visible,.btn:focus-visible,.tabs button:focus-visible,.switch button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.field{width:100%;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:16px}
+textarea.field{min-height:96px;resize:vertical}
 .flabel{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.err{font-size:12.5px;color:var(--err);font-weight:600;margin-top:6px}
-.alert{padding:12px 14px;border-radius:12px;font-size:13.5px;border:1px solid var(--line);background:#fff}
+.err{font-size:13px;color:var(--err);font-weight:600;margin-top:6px;overflow-wrap:anywhere}
+.alert{padding:12px 14px;border-radius:12px;font-size:13.5px;border:1px solid var(--line);background:#fff;overflow-wrap:anywhere}
 .alert.ok{background:var(--okbg);border-color:#bfe6cf;color:#0d5c39}
 .alert.err{background:var(--errbg);border-color:#f6c9c5;color:#8e1f18}
 .alert.warn{background:var(--warnbg);border-color:#f0dcae;color:#6d4700}
-.plv{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px;align-items:start}
+.plv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px;align-items:start}
 .thumb{width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,#dfe3f7,#eef0f7);display:flex;align-items:center;justify-content:center;font-size:34px}
-.plv h3{font-size:16px;font-weight:700}
-.plv .meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.plv h3{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.plv .meta{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.stack{display:grid;gap:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row.nowrap-margin{margin-top:0}
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
 .stat{display:flex;gap:16px;margin-top:6px}
 .stat b{font-size:20px;font-weight:800;display:block}
 .empty{text-align:center;padding:32px 16px;color:var(--muted)}
 .empty h4{color:var(--ink);font-size:16px;margin-bottom:6px}
-.modal{position:fixed;inset:0;background:#14172b66;display:none;align-items:flex-end;justify-content:center;z-index:40;padding:0}
+.modal{position:fixed;inset:0;background:#14172b66;display:none;align-items:flex-end;justify-content:center;z-index:40}
 .modal.open{display:flex}
 .sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px 24px;max-height:92vh;overflow:auto}
-.sheet h2{font-size:20px;font-weight:800}
-.sheet .close{float:right;background:var(--soft);border:0;border-radius:999px;width:34px;height:34px;font-size:16px}
-.demandes{display:grid;gap:10px}
-footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12px;color:var(--muted)}
-.link{background:none;border:0;color:var(--brand);font-weight:600;font-size:12.5px;padding:0;text-decoration:underline}
-@media(min-width:720px){.two-list{grid-template-columns:1fr 1fr;display:grid;gap:12px}}
+.sheet h2{font-size:20px;font-weight:800;overflow-wrap:anywhere;padding-right:44px}
+.sheet .close{float:right;background:var(--soft);border:0;border-radius:999px;min-width:44px;min-height:44px;font-size:16px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:12px 0}
+.defs dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.defs dd{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}
+.counter{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+.linkbtn{background:none;border:0;color:var(--brand);font-weight:600;font-size:14px;min-height:44px;padding:0 4px;text-decoration:underline}
+footer{max-width:760px;margin:26px auto 0;padding:0 16px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">CommerceNet <span>PLV</span></div>
   <div class="switch" role="group" aria-label="Changer de rôle">
-    <button data-role="commercant" class="on">Commerçant</button>
-    <button data-role="fournisseur">Fournisseur</button>
+    <button type="button" data-role="commercant" aria-pressed="true">Commerçant</button>
+    <button type="button" data-role="fournisseur" aria-pressed="false">Fournisseur</button>
   </div>
 </header>
-<div class="banner"><div><b>Démonstration locale.</b> Les PLV et les demandes sont enregistrées sur cet appareil uniquement, sans serveur. Les règles reproduites sont celles du lot B-002 : stock, acceptation, refus.</div></div>
+<div class="banner"><div><b>Démonstration locale.</b> Tout est enregistré sur cet appareil, aucune requête externe, aucun serveur. Les règles reproduites sont celles du lot B-002 : stock, acceptation, refus, annulation, une seule demande en attente par PLV.</div></div>
 <div class="wrap">
-  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-  <main id="view" class="stack"></main>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+  <div id="flash" role="status" aria-live="polite" class="stack" style="margin-top:12px"></div>
+  <main id="view" class="stack" style="margin-top:12px"></main>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sheet" id="sheet"></div></div>
-<footer>CommerceNet · module PLV · <button class="link" id="reset">réinitialiser les données</button></footer>
+<footer><span>CommerceNet · module PLV · démonstration</span><button type="button" class="linkbtn" id="reset">Réinitialiser les données</button></footer>
 <script>
 (function(){
-  var KEY = 'cn_plv_v1';
-  var SECTEURS = ['Charcuterie','Boulangerie','Épicerie','Cave','Fleuriste','Fromagerie','Primeur','Restaurant'];
-  var FORMATS = ['Affiche A3','Affiche A4','Stop-rayon','Chevalet','Présentoir','Vitrophanie','Kakémono'];
-  var VISUELS = {'Affiche A3':'🖼️','Affiche A4':'📄','Stop-rayon':'🚧','Chevalet':'📋','Présentoir':'🧱','Vitrophanie':'🪟','Kakémono':'🎏'};
-  var etat = {role:'commercant', tab:'catalogue', data:null, filtre:'Tous'};
+  var KEY='cn_plv_v2';
+  var SECTEURS=['Charcuterie','Boulangerie','Épicerie','Cave','Fleuriste','Fromagerie','Primeur','Restaurant'];
+  var FORMATS=['Affiche A3','Affiche A4','Stop-rayon','Chevalet','Présentoir','Vitrophanie','Kakémono'];
+  var VISUELS={'Affiche A3':'🖼️','Affiche A4':'📄','Stop-rayon':'🚧','Chevalet':'📋','Présentoir':'🧱','Vitrophanie':'🪟','Kakémono':'🎏'};
+  var etat={role:'commercant',tab:'catalogue',data:null,filtre:'Tous',flash:'',errDemande:null,lastFocus:null};
 
   function seed(){
-    var now = Date.now();
+    var now=Date.now();
     return {
       plv:[
-        {id:'p1',titre:'Vitrine fêtes — charcuterie',secteur:'Charcuterie',format:'Affiche A3',quantite:40,restant:28,fournisseur:'Maison Lelièvre',ville:'Nantes',periode:'du 15 au 31 décembre',description:'Affiche vitrine, photo planche apéritive, zone de prix effaçable.',cree:now-86400000*2},
-        {id:'p2',titre:'Stop-rayon promo -20 %',secteur:'Épicerie',format:'Stop-rayon',quantite:120,restant:120,fournisseur:'Conserverie du Marais',ville:'Nantes',periode:'janvier',description:'Stop-rayon kraft, impression recto, encoche standard.',cree:now-86400000},
-        {id:'p3',titre:'Chevalet dégustation',secteur:'Cave',format:'Chevalet',quantite:25,restant:9,fournisseur:'Domaine des Aulnes',ville:'Rezé',periode:'permanent',description:'Chevalet de comptoir, carton 3 mm, recto verso.',cree:now-3600000*5}
+        {id:'p1',mien:false,titre:'Vitrine fêtes — charcuterie',secteur:'Charcuterie',format:'Affiche A3',emplacement:'Vitrine, face rue',dimensions:'297 × 420 mm',prix:'Offerte',conditions:'Zone de prix effaçable, visuel fourni',periode:'du 15 au 31 décembre',zones:'Nantes et 30 km',quantite:40,restant:28,fournisseur:'Maison Lelièvre',ville:'Nantes',description:'Affiche vitrine, photo planche apéritive.',cree:now-172800000},
+        {id:'p2',mien:false,titre:'Stop-rayon promo -20 %',secteur:'Épicerie',format:'Stop-rayon',emplacement:'Linéaire, bord de rayon',dimensions:'210 × 70 mm',prix:'0,40 € l’unité',conditions:'Gratuit dès 20 exemplaires',periode:'janvier',zones:'Nantes et 20 km',quantite:120,restant:120,fournisseur:'Conserverie du Marais',ville:'Nantes',description:'Stop-rayon kraft, impression recto, encoche standard.',cree:now-86400000},
+        {id:'p3',mien:false,titre:'Chevalet dégustation',secteur:'Cave',format:'Chevalet',emplacement:'Comptoir de dégustation',dimensions:'105 × 148 mm',prix:'Offerte',conditions:'Recto verso, carton 3 mm',periode:'permanent',zones:'Rezé et 15 km',quantite:25,restant:9,fournisseur:'Domaine des Aulnes',ville:'Rezé',description:'Chevalet de comptoir pour les dégustations.',cree:now-18000000},
+        {id:'p4',mien:true,titre:'Affiche marché de Noël',secteur:'Charcuterie',format:'Affiche A4',emplacement:'Entrée de boutique',dimensions:'210 × 297 mm',prix:'Offerte',conditions:'Visière plastique fournie',periode:'du 20 décembre au 5 janvier',zones:'Nantes ouest et 25 km',quantite:60,restant:45,fournisseur:'Ma maison',ville:'Nantes',description:'Affiche du marché de Noël, dates et horaires modifiables.',cree:now-7200000},
+        {id:'p5',mien:false,titre:'Vitrophanie soldes d’hiver',secteur:'Fleuriste',format:'Vitrophanie',emplacement:'Baie vitrée',dimensions:'600 × 800 mm',prix:'Offerte',conditions:'Pose par le commerçant',periode:'janvier',zones:'Nantes et 40 km',quantite:30,restant:0,fournisseur:'Atelier Verrier',ville:'Nantes',description:'Vitrophanie adhésive repositionnable.',cree:now-259200000},
+        {id:'p6',mien:false,titre:'Kakémono foire aux vins',secteur:'Cave',format:'Kakémono',emplacement:'Allée centrale',dimensions:'850 × 2000 mm',prix:'25 €',conditions:'Prêt avec caution',periode:'terminée',zones:'Loire-Atlantique',quantite:10,restant:4,fournisseur:'Cave du Port',ville:'Nantes',description:'Kakémono sur structure alu, prêt à exposer.',cree:now-604800000,terminee:true}
       ],
       demandes:[
-        {id:'d1',plvId:'p3',titre:'Chevalet dégustation',quantite:6,message:'Pour la dégustation du samedi.',acheteur:'Cave du Port',statut:'en_attente',cree:now-3600000}
+        {id:'d1',plvId:'p4',titre:'Affiche marché de Noël',quantite:6,message:'Pour la vitrine de la rue haute.',acheteur:'Cave du Port',mienne:false,pourMoi:true,statut:'en_attente',cree:now-3600000},
+        {id:'d2',plvId:'p3',titre:'Chevalet dégustation',quantite:2,message:'Dégustation du samedi.',acheteur:'Ma boutique',mienne:true,pourMoi:false,statut:'en_attente',cree:now-5400000},
+        {id:'d3',plvId:'p1',titre:'Vitrine fêtes — charcuterie',quantite:12,message:'',acheteur:'Ma boutique',mienne:true,pourMoi:false,statut:'acceptee',cree:now-86400000}
       ]
     };
   }
-  function load(){
-    try{ var raw = localStorage.getItem(KEY); if(!raw){ etat.data = seed(); save(); return; } etat.data = JSON.parse(raw); }
-    catch(e){ etat.data = seed(); }
-    if(!etat.data || !etat.data.plv){ etat.data = seed(); }
-  }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(etat.data)); }catch(e){} }
-  function byId(id){ for(var i=0;i<etat.data.plv.length;i++){ if(etat.data.plv[i].id===id) return etat.data.plv[i]; } return null; }
-  function demandesDe(id){ return etat.data.demandes.filter(function(d){ return d.plvId===id; }); }
-  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
-  function statutBadge(s){
+  function load(){ try{ var raw=localStorage.getItem(KEY); etat.data=raw?JSON.parse(raw):seed(); }catch(e){ etat.data=seed(); } if(!etat.data||!etat.data.plv){ etat.data=seed(); } }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(etat.data)); }catch(e){} }
+  function byId(id){ return etat.data.plv.filter(function(p){return p.id===id;})[0]||null; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+  function badge(s){
     if(s==='acceptee') return '<span class="badge ok">Acceptée</span>';
     if(s==='refusee') return '<span class="badge err">Refusée</span>';
+    if(s==='annulee') return '<span class="badge">Annulée</span>';
     return '<span class="badge warn">En attente</span>';
   }
+  function etatPlv(p){
+    if(p.terminee) return {txt:'Terminée',cls:'badge',libre:false};
+    if(p.restant<=0) return {txt:'Épuisée',cls:'badge err',libre:false};
+    return {txt:p.restant+' disponible'+(p.restant>1?'s':''),cls:'badge ok',libre:true};
+  }
   function tabs(){
-    var t = etat.role==='commercant'
-      ? [['catalogue','Catalogue PLV'],['mes-demandes','Mes demandes']]
-      : [['mes-plv','Mes PLV'],['demandes-recues','Demandes reçues'],['publier','Publier une PLV']];
-    if(!t.some(function(x){return x[0]===etat.tab;})) etat.tab = t[0][0];
-    document.getElementById('tabs').innerHTML = t.map(function(x){
-      return '<button data-tab="'+x[0]+'" class="'+(etat.tab===x[0]?'on':'')+'">'+x[1]+'</button>';
+    var t=etat.role==='commercant'?[['catalogue','Catalogue PLV'],['mes-demandes','Mes demandes']]:[['mes-plv','Mes PLV'],['demandes-recues','Demandes reçues'],['publier','Publier une PLV']];
+    if(!t.some(function(x){return x[0]===etat.tab;})) etat.tab=t[0][0];
+    document.getElementById('tabs').innerHTML=t.map(function(x,i){
+      return '<button type="button" role="tab" id="tab-'+x[0]+'" data-tab="'+x[0]+'" aria-selected="'+(etat.tab===x[0])+'" aria-controls="view" tabindex="'+(etat.tab===x[0]?'0':'-1')+'">'+x[1]+'</button>';
     }).join('');
   }
+  function flash(){ var f=document.getElementById('flash'); f.innerHTML=etat.flash?'<div class="alert ok" role="status">'+esc(etat.flash)+'</div>':''; }
+
   function viewCatalogue(){
-    var h = '<div class="row" style="margin:0 0 4px">';
-    h += '<button class="tabs-btn btn small '+(etat.filtre==='Tous'?'primary':'secondary')+'" data-filtre="Tous">Tous</button>';
-    SECTEURS.slice(0,4).forEach(function(s){ h += '<button class="btn small '+(etat.filtre===s?'primary':'secondary')+'" data-filtre="'+s+'">'+s+'</button>'; });
-    h += '</div>';
-    var list = etat.data.plv.filter(function(p){ return etat.filtre==='Tous' || p.secteur===etat.filtre; });
-    if(!list.length){ return h + '<div class="card empty"><h4>Aucune PLV dans ce secteur</h4><p>Changez de filtre ou publiez une PLV côté fournisseur.</p></div>'; }
-    h += list.map(function(p){
-      var dispo = p.restant>0;
-      return '<article class="card"><div class="plv">'
-        + '<div class="thumb">'+(VISUELS[p.format]||'🖼️')+'</div>'
-        + '<div><h3>'+esc(p.titre)+'</h3>'
-        + '<div class="meta">'+esc(p.fournisseur)+' · '+esc(p.ville)+'</div>'
-        + '<div class="meta">'+esc(p.format)+' · '+esc(p.periode)+'</div>'
-        + '<div class="row"><span class="tag">'+esc(p.secteur)+'</span>'
-        + '<span class="badge '+(dispo?'ok':'err')+'">'+(dispo?p.restant+' disponibles':'stock épuisé')+'</span></div>'
-        + '<div class="row"><button class="btn primary small" data-open="'+p.id+'" '+(dispo?'':'disabled')+'>Demander</button></div>'
-        + '</div></div></article>';
+    var h='<div class="row nowrap-margin" role="group" aria-label="Filtrer par secteur"><button type="button" class="btn small '+(etat.filtre==='Tous'?'primary':'secondary')+'" data-filtre="Tous" aria-pressed="'+(etat.filtre==='Tous')+'">Tous</button>';
+    SECTEURS.forEach(function(s){ h+='<button type="button" class="btn small '+(etat.filtre===s?'primary':'secondary')+'" data-filtre="'+s+'" aria-pressed="'+(etat.filtre===s)+'">'+s+'</button>'; });
+    h+='</div>';
+    var list=etat.data.plv.filter(function(p){ return etat.filtre==='Tous'||p.secteur===etat.filtre; });
+    if(!list.length) return h+'<div class="card empty"><h4>Aucune PLV dans ce secteur</h4><p>Changez de filtre ou publiez une PLV côté fournisseur.</p></div>';
+    h+=list.map(function(p){
+      var e=etatPlv(p);
+      return '<article class="card"><div class="plv"><div class="thumb" aria-hidden="true">'+(VISUELS[p.format]||'🖼️')+'</div><div>'
+        +'<h3>'+esc(p.titre)+'</h3>'
+        +'<div class="meta">'+esc(p.fournisseur)+' · '+esc(p.ville)+'</div>'
+        +'<div class="meta">'+esc(p.format)+' · '+esc(p.periode)+'</div>'
+        +'<div class="row"><span class="tag">'+esc(p.secteur)+'</span><span class="'+e.cls+'">'+e.txt+'</span></div>'
+        +'<div class="row"><button type="button" class="btn primary small" data-open="'+p.id+'" '+(e.libre?'':'disabled')+'>'+ (e.libre?'Voir et demander':'Indisponible') +'</button></div>'
+        +'</div></div></article>';
     }).join('');
     return h;
   }
   function viewMesDemandes(){
-    var mine = etat.data.demandes.slice().sort(function(a,b){return b.cree-a.cree;});
+    var mine=etat.data.demandes.filter(function(d){return d.mienne;}).sort(function(a,b){return b.cree-a.cree;});
     if(!mine.length) return '<div class="card empty"><h4>Aucune demande envoyée</h4><p>Parcourez le catalogue PLV et demandez un support.</p></div>';
     return mine.map(function(d){
-      var p = byId(d.plvId);
-      return '<article class="card pad"><div class="row" style="margin:0"><b>'+esc(d.titre)+'</b><span style="margin-left:auto">'+statutBadge(d.statut)+'</span></div>'
-        + '<div class="muted" style="margin-top:6px">'+d.quantite+' exemplaire(s)'+(p?' · '+esc(p.fournisseur):'')+'</div>'
-        + (d.message?'<div class="muted" style="margin-top:4px">« '+esc(d.message)+' »</div>':'')
-        + '</article>';
+      var p=byId(d.plvId);
+      return '<article class="card pad"><div class="row nowrap-margin"><b style="overflow-wrap:anywhere">'+esc(d.titre)+'</b><span style="margin-left:auto">'+badge(d.statut)+'</span></div>'
+        +'<div class="muted" style="margin-top:6px">'+d.quantite+' exemplaire(s)'+(p?' · '+esc(p.fournisseur):'')+'</div>'
+        +(d.message?'<div class="muted" style="margin-top:4px">« '+esc(d.message)+' »</div>':'')
+        +(d.statut==='en_attente'?'<div class="row"><button type="button" class="btn secondary small" data-annul="'+d.id+'">Annuler la demande</button></div>':'')
+        +'</article>';
     }).join('');
   }
   function viewMesPlv(){
-    if(!etat.data.plv.length) return '<div class="card empty"><h4>Aucune PLV publiée</h4><p>Publiez votre premier support.</p></div>';
-    return etat.data.plv.map(function(p){
-      var n = demandesDe(p.id).filter(function(d){return d.statut==='en_attente';}).length;
-      return '<article class="card"><div class="plv"><div class="thumb">'+(VISUELS[p.format]||'🖼️')+'</div><div>'
-        + '<h3>'+esc(p.titre)+'</h3><div class="meta">'+esc(p.format)+' · '+esc(p.secteur)+'</div>'
-        + '<div class="stat"><div><span class="label">Stock</span><b>'+p.restant+'</b></div><div><span class="label">Demandes</span><b>'+n+'</b></div></div>'
-        + '</div></div></article>';
+    var mine=etat.data.plv.filter(function(p){return p.mien;});
+    if(!mine.length) return '<div class="card empty"><h4>Aucune PLV publiée</h4><p>Publiez votre premier support depuis l’onglet Publier une PLV.</p></div>';
+    return mine.map(function(p){
+      var e=etatPlv(p);
+      var n=etat.data.demandes.filter(function(d){return d.plvId===p.id&&d.statut==='en_attente';}).length;
+      return '<article class="card"><div class="plv"><div class="thumb" aria-hidden="true">'+(VISUELS[p.format]||'🖼️')+'</div><div>'
+        +'<h3>'+esc(p.titre)+'</h3><div class="meta">'+esc(p.format)+' · '+esc(p.secteur)+'</div>'
+        +'<div class="stat"><div><span class="label">Stock</span><b>'+p.restant+'</b></div><div><span class="label">En attente</span><b>'+n+'</b></div></div>'
+        +'<div class="row"><span class="'+e.cls+'">'+e.txt+'</span></div>'
+        +'</div></div></article>';
     }).join('');
   }
   function viewDemandesRecues(){
-    var l = etat.data.demandes.slice().sort(function(a,b){return b.cree-a.cree;});
-    if(!l.length) return '<div class="card empty"><h4>Aucune demande reçue</h4><p>Vos PLV apparaîtront ici dès qu\'un commerçant en demandera.</p></div>';
+    var l=etat.data.demandes.filter(function(d){return d.pourMoi;}).sort(function(a,b){return b.cree-a.cree;});
+    if(!l.length) return '<div class="card empty"><h4>Aucune demande reçue</h4><p>Vos PLV apparaîtront ici dès qu’un commerçant en demandera.</p></div>';
     return l.map(function(d){
-      var p = byId(d.plvId);
-      var actions = d.statut==='en_attente'
-        ? '<div class="row" style="margin-top:10px"><button class="btn primary small" data-acc="'+d.id+'">Accepter</button><button class="btn secondary small" data-ref="'+d.id+'">Refuser</button></div>'
-        : '<div class="row" style="margin-top:10px">'+statutBadge(d.statut)+'</div>';
-      return '<article class="card pad"><div class="row" style="margin:0"><b>'+esc(d.acheteur)+'</b><span style="margin-left:auto" class="muted">'+d.quantite+' ex.</span></div>'
-        + '<div class="muted" style="margin-top:4px">'+esc(d.titre)+(p?' · stock restant '+p.restant:'')+'</div>'
-        + (d.message?'<div class="muted" style="margin-top:4px">« '+esc(d.message)+' »</div>':'')
-        + actions + '</article>';
+      var p=byId(d.plvId);
+      var err=etat.errDemande&&etat.errDemande.id===d.id?'<div class="alert err" role="alert" style="margin-top:10px" id="err-'+d.id+'">'+esc(etat.errDemande.msg)+'</div>':'';
+      var actions=d.statut==='en_attente'
+        ?'<div class="row"><button type="button" class="btn primary small" data-acc="'+d.id+'">Accepter</button><button type="button" class="btn secondary small" data-ref="'+d.id+'">Refuser</button></div>'
+        :'<div class="row">'+badge(d.statut)+'</div>';
+      return '<article class="card pad" id="card-'+d.id+'"><div class="row nowrap-margin"><b style="overflow-wrap:anywhere">'+esc(d.acheteur)+'</b><span style="margin-left:auto" class="muted">'+d.quantite+' ex.</span></div>'
+        +'<div class="muted" style="margin-top:4px">'+esc(d.titre)+(p?' · stock restant '+p.restant:'')+'</div>'
+        +(d.message?'<div class="muted" style="margin-top:4px">« '+esc(d.message)+' »</div>':'')
+        +err+actions+'</article>';
     }).join('');
   }
   function viewPublier(){
-    var opts = SECTEURS.map(function(s){return '<option>'+s+'</option>';}).join('');
-    var fopts = FORMATS.map(function(s){return '<option>'+s+'</option>';}).join('');
-    return '<form class="card pad stack" id="form-publier">'
-      + '<div><label class="flabel" for="titre">Titre de la PLV</label><input class="field" id="titre" required placeholder="Ex. Vitrine fêtes de fin d\'année"></div>'
-      + '<div class="two"><div><label class="flabel" for="secteur">Secteur</label><select class="field" id="secteur">'+opts+'</select></div>'
-      + '<div><label class="flabel" for="format">Format</label><select class="field" id="format">'+fopts+'</select></div></div>'
-      + '<div class="two"><div><label class="flabel" for="quantite">Quantité disponible</label><input class="field" id="quantite" type="number" min="1" step="1" value="50"></div>'
-      + '<div><label class="flabel" for="ville">Ville</label><input class="field" id="ville" value="Nantes"></div></div>'
-      + '<div><label class="flabel" for="periode">Période</label><input class="field" id="periode" placeholder="Ex. janvier"></div>'
-      + '<div><label class="flabel" for="description">Description</label><textarea class="field" id="description" rows="3" placeholder="Papier, dimensions, zone de prix effaçable…"></textarea></div>'
-      + '<div id="form-err" class="err" hidden></div>'
-      + '<button class="btn primary" type="submit">Publier la PLV</button>'
-      + '</form>';
+    var opts=SECTEURS.map(function(s){return '<option>'+s+'</option>';}).join('');
+    var fopts=FORMATS.map(function(s){return '<option>'+s+'</option>';}).join('');
+    return '<form class="card pad stack" id="form-publier" novalidate>'
+      +'<div><label class="flabel" for="titre">Titre de la PLV</label><input class="field" id="titre" placeholder="Ex. Vitrine fêtes de fin d’année"></div>'
+      +'<div class="two"><div><label class="flabel" for="secteur">Secteur</label><select class="field" id="secteur">'+opts+'</select></div>'
+      +'<div><label class="flabel" for="format">Format</label><select class="field" id="format">'+fopts+'</select></div></div>'
+      +'<div class="two"><div><label class="flabel" for="emplacement">Emplacement</label><input class="field" id="emplacement" placeholder="Ex. Vitrine, face rue"></div>'
+      +'<div><label class="flabel" for="dimensions">Dimensions</label><input class="field" id="dimensions" placeholder="Ex. 297 × 420 mm"></div></div>'
+      +'<div class="two"><div><label class="flabel" for="quantite">Quantité disponible</label><input class="field" id="quantite" type="number" min="1" step="1" inputmode="numeric" value="50"></div>'
+      +'<div><label class="flabel" for="prix">Prix</label><input class="field" id="prix" placeholder="Offerte, 0,40 € l’unité…"></div></div>'
+      +'<div class="two"><div><label class="flabel" for="conditions">Conditions</label><input class="field" id="conditions" placeholder="Ex. Gratuit dès 20 exemplaires"></div>'
+      +'<div><label class="flabel" for="zones">Zones</label><input class="field" id="zones" placeholder="Ex. Nantes et 30 km"></div></div>'
+      +'<div class="two"><div><label class="flabel" for="periode">Période</label><input class="field" id="periode" placeholder="Ex. janvier"></div>'
+      +'<div><label class="flabel" for="ville">Ville</label><input class="field" id="ville" value="Nantes"></div></div>'
+      +'<div><label class="flabel" for="description">Description</label><textarea class="field" id="description" rows="3" placeholder="Papier, zone de prix effaçable…"></textarea></div>'
+      +'<div id="form-err" class="err" role="alert" hidden></div>'
+      +'<button class="btn primary" type="submit">Publier la PLV</button>'
+      +'</form>';
   }
   function render(){
-    tabs();
-    var v = document.getElementById('view');
-    if(etat.tab==='catalogue') v.innerHTML = viewCatalogue();
-    else if(etat.tab==='mes-demandes') v.innerHTML = viewMesDemandes();
-    else if(etat.tab==='mes-plv') v.innerHTML = viewMesPlv();
-    else if(etat.tab==='demandes-recues') v.innerHTML = viewDemandesRecues();
-    else v.innerHTML = viewPublier();
-    var f = document.getElementById('form-publier');
-    if(f) f.addEventListener('submit', onPublier);
+    tabs(); flash();
+    var v=document.getElementById('view');
+    if(etat.tab==='catalogue') v.innerHTML=viewCatalogue();
+    else if(etat.tab==='mes-demandes') v.innerHTML=viewMesDemandes();
+    else if(etat.tab==='mes-plv') v.innerHTML=viewMesPlv();
+    else if(etat.tab==='demandes-recues') v.innerHTML=viewDemandesRecues();
+    else v.innerHTML=viewPublier();
+    var f=document.getElementById('form-publier'); if(f) f.addEventListener('submit',onPublier);
+    if(etat.errDemande){ var el=document.getElementById('err-'+etat.errDemande.id); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center'}); }
   }
   function openDetail(id){
-    var p = byId(id); if(!p) return;
-    var dispo = p.restant;
-    document.getElementById('sheet').innerHTML =
-      '<button class="close" id="close" aria-label="Fermer">✕</button>'
-      + '<h2 id="modal-title">'+esc(p.titre)+'</h2>'
-      + '<p class="muted" style="margin-top:6px">'+esc(p.fournisseur)+' · '+esc(p.ville)+' · '+esc(p.format)+'</p>'
-      + '<p style="margin-top:12px;font-size:14px">'+esc(p.description||'')+'</p>'
-      + '<div class="row"><span class="tag">'+esc(p.secteur)+'</span><span class="badge ok">'+dispo+' disponibles</span></div>'
-      + '<div style="margin-top:16px"><label class="flabel" for="qte">Quantité demandée</label><input class="field" id="qte" type="number" min="1" step="1" value="1"></div>'
-      + '<div style="margin-top:12px"><label class="flabel" for="msg">Message au fournisseur</label><input class="field" id="msg" placeholder="Facultatif"></div>'
-      + '<div id="err" class="err" hidden></div>'
-      + '<div class="row" style="margin-top:16px"><button class="btn primary" id="send">Envoyer la demande</button><button class="btn secondary" id="cancel">Annuler</button></div>';
-    document.getElementById('modal').classList.add('open');
-    document.getElementById('close').onclick = closeModal;
-    document.getElementById('cancel').onclick = closeModal;
-    document.getElementById('send').onclick = function(){
-      var q = parseInt(document.getElementById('qte').value,10);
-      var err = document.getElementById('err');
-      if(!q || q<1){ err.hidden=false; err.textContent='Indiquez une quantité entière d\'au moins 1.'; return; }
-      if(q>dispo){ err.hidden=false; err.textContent='Stock insuffisant : '+dispo+' restant(s) pour '+q+' demandé(s).'; return; }
-      var d = {id:'d'+Date.now()+Math.floor(Math.random()*99),plvId:p.id,titre:p.titre,quantite:q,message:document.getElementById('msg').value.trim(),acheteur:'Ma boutique',statut:'en_attente',cree:Date.now()};
-      etat.data.demandes.push(d); save(); closeModal(); etat.tab='mes-demandes'; render();
+    var p=byId(id); if(!p) return;
+    etat.lastFocus=document.activeElement;
+    document.getElementById('sheet').innerHTML=
+      '<button type="button" class="close" id="close" aria-label="Fermer">✕</button>'
+      +'<h2 id="modal-title">'+esc(p.titre)+'</h2>'
+      +'<p class="muted" style="margin-top:6px">'+esc(p.fournisseur)+' · '+esc(p.ville)+'</p>'
+      +'<dl class="defs">'
+      +'<div><dt>Emplacement</dt><dd>'+esc(p.emplacement||'—')+'</dd></div>'
+      +'<div><dt>Dimensions / emprise</dt><dd>'+esc(p.dimensions||'—')+'</dd></div>'
+      +'<div><dt>Prix</dt><dd>'+esc(p.prix||'—')+'</dd></div>'
+      +'<div><dt>Conditions</dt><dd>'+esc(p.conditions||'—')+'</dd></div>'
+      +'<div><dt>Période</dt><dd>'+esc(p.periode||'—')+'</dd></div>'
+      +'<div><dt>Zones</dt><dd>'+esc(p.zones||'—')+'</dd></div>'
+      +'<div><dt>Stock</dt><dd>'+p.restant+' unité'+(p.restant>1?'s':'')+' sur '+p.quantite+'</dd></div>'
+      +'<div><dt>Secteur</dt><dd>'+esc(p.secteur)+'</dd></div>'
+      +'</dl>'
+      +(p.description?'<p style="margin:0 0 12px;font-size:14px">'+esc(p.description)+'</p>':'')
+      +'<p class="muted" style="margin-bottom:12px">Stock disponible : '+p.restant+' unité'+(p.restant>1?'s':'')+'.</p>'
+      +'<div><label class="flabel" for="qte">Quantité demandée</label><input class="field" id="qte" type="number" min="1" step="1" inputmode="numeric" value="1"></div>'
+      +'<div style="margin-top:12px"><label class="flabel" for="msg">Message au fournisseur</label><textarea class="field" id="msg" maxlength="1000" rows="3" placeholder="Facultatif"></textarea><div class="counter" id="msg-count">0 / 1000</div></div>'
+      +'<div id="err" class="err" role="alert" hidden></div>'
+      +'<div class="row"><button type="button" class="btn primary" id="send">Envoyer la demande</button><button type="button" class="btn secondary" id="cancel">Annuler</button></div>';
+    var m=document.getElementById('modal'); m.classList.add('open'); document.body.classList.add('modal-open');
+    document.getElementById('close').onclick=closeModal;
+    document.getElementById('cancel').onclick=closeModal;
+    var msg=document.getElementById('msg'), cnt=document.getElementById('msg-count');
+    msg.addEventListener('input',function(){ cnt.textContent=msg.value.length+' / 1000'; });
+    document.getElementById('send').onclick=function(){
+      var q=Number(document.getElementById('qte').value);
+      var err=document.getElementById('err');
+      if(!Number.isInteger(q)||q<1){ err.hidden=false; err.textContent='Indiquez une quantité entière d’au moins 1.'; return; }
+      if(q>p.restant){ err.hidden=false; err.textContent='Quantité demandée supérieure au stock disponible ('+p.restant+').'; return; }
+      var deja=etat.data.demandes.some(function(d){return d.plvId===p.id&&d.mienne&&d.statut==='en_attente';});
+      if(deja){ err.hidden=false; err.textContent='Vous avez déjà une demande en attente pour cette PLV.'; return; }
+      etat.data.demandes.push({id:'d'+Date.now(),plvId:p.id,titre:p.titre,quantite:q,message:msg.value.trim(),acheteur:'Ma boutique',mienne:true,pourMoi:false,statut:'en_attente',cree:Date.now()});
+      save(); closeModal(); etat.tab='mes-demandes'; etat.flash='Demande envoyée à '+p.fournisseur+'.'; render();
     };
+    setTimeout(function(){ document.getElementById('close').focus(); },0);
   }
-  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+  function closeModal(){
+    document.getElementById('modal').classList.remove('open'); document.body.classList.remove('modal-open');
+    if(etat.lastFocus&&etat.lastFocus.focus) etat.lastFocus.focus();
+  }
+  document.addEventListener('keydown',function(e){
+    var m=document.getElementById('modal'); if(!m.classList.contains('open')) return;
+    if(e.key==='Escape'){ closeModal(); return; }
+    if(e.key==='Tab'){
+      var f=m.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var list=Array.prototype.filter.call(f,function(el){return !el.disabled&&el.offsetParent!==null;});
+      if(!list.length) return; var first=list[0], last=list[list.length-1];
+      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
   function onPublier(e){
     e.preventDefault();
-    var err = document.getElementById('form-err');
-    var titre = document.getElementById('titre').value.trim();
-    var q = parseInt(document.getElementById('quantite').value,10);
+    var err=document.getElementById('form-err');
+    var titre=document.getElementById('titre').value.trim();
+    var q=Number(document.getElementById('quantite').value);
     if(titre.length<3){ err.hidden=false; err.textContent='Le titre doit contenir au moins 3 caractères.'; return; }
-    if(!q || q<1){ err.hidden=false; err.textContent='La quantité doit être un entier supérieur à 0.'; return; }
-    var p = {id:'p'+Date.now(),titre:titre,secteur:document.getElementById('secteur').value,format:document.getElementById('format').value,
-      quantite:q,restant:q,fournisseur:'Ma maison',ville:document.getElementById('ville').value||'—',
-      periode:document.getElementById('periode').value||'—',description:document.getElementById('description').value.trim(),cree:Date.now()};
-    etat.data.plv.unshift(p); save(); etat.tab='mes-plv'; render();
+    if(!Number.isInteger(q)||q<1){ err.hidden=false; err.textContent='La quantité doit être un entier supérieur à 0.'; return; }
+    etat.data.plv.unshift({id:'p'+Date.now(),mien:true,titre:titre,secteur:document.getElementById('secteur').value,format:document.getElementById('format').value,
+      emplacement:document.getElementById('emplacement').value.trim(),dimensions:document.getElementById('dimensions').value.trim(),
+      prix:document.getElementById('prix').value.trim()||'Offerte',conditions:document.getElementById('conditions').value.trim(),zones:document.getElementById('zones').value.trim()||'—',
+      periode:document.getElementById('periode').value.trim()||'—',quantite:q,restant:q,fournisseur:'Ma maison',ville:document.getElementById('ville').value.trim()||'—',
+      description:document.getElementById('description').value.trim(),cree:Date.now()});
+    save(); etat.tab='mes-plv'; etat.flash='PLV publiée : '+titre+'.'; render();
   }
-  function decide(id, statut){
-    var d = null;
-    for(var i=0;i<etat.data.demandes.length;i++){ if(etat.data.demandes[i].id===id) d = etat.data.demandes[i]; }
-    if(!d || d.statut!=='en_attente') return;
+  function decide(id,statut){
+    var d=etat.data.demandes.filter(function(x){return x.id===id;})[0]; if(!d||d.statut!=='en_attente') return;
     if(statut==='acceptee'){
-      var p = byId(d.plvId);
-      if(!p) return;
-      if(p.restant < d.quantite){ alert('Stock insuffisant : '+p.restant+' restant(s) pour '+d.quantite+' demandé(s).'); return; }
-      p.restant = p.restant - d.quantite;
-    }
-    d.statut = statut; save(); render();
+      var p=byId(d.plvId); if(!p) return;
+      if(p.restant<d.quantite){ etat.errDemande={id:id,msg:'Stock insuffisant : '+p.restant+' restant(s) pour '+d.quantite+' demandé(s).'}; render(); return; }
+      p.restant=p.restant-d.quantite; etat.errDemande=null; d.statut='acceptee'; etat.flash='Demande acceptée : '+d.quantite+' exemplaire(s) réservé(s).';
+    } else { d.statut='refusee'; etat.errDemande=null; etat.flash='Demande refusée.'; }
+    save(); render();
   }
-  document.addEventListener('click', function(e){
-    var t = e.target.closest('[data-role],[data-tab],[data-open],[data-acc],[data-ref],[data-filtre]');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-role],[data-tab],[data-open],[data-acc],[data-ref],[data-annul],[data-filtre]');
     if(!t) return;
-    if(t.dataset.role){ etat.role = t.dataset.role; document.querySelectorAll('.switch button').forEach(function(b){ b.classList.toggle('on', b.dataset.role===etat.role); }); etat.tab = etat.role==='commercant'?'catalogue':'mes-plv'; render(); }
-    else if(t.dataset.tab){ etat.tab = t.dataset.tab; render(); }
+    if(t.dataset.role){ etat.role=t.dataset.role; document.querySelectorAll('.switch button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.role===etat.role?'true':'false'); }); etat.tab=etat.role==='commercant'?'catalogue':'mes-plv'; etat.flash=''; etat.errDemande=null; render(); }
+    else if(t.dataset.tab){ etat.tab=t.dataset.tab; etat.flash=''; etat.errDemande=null; render(); }
     else if(t.dataset.open){ openDetail(t.dataset.open); }
     else if(t.dataset.acc){ decide(t.dataset.acc,'acceptee'); }
     else if(t.dataset.ref){ decide(t.dataset.ref,'refusee'); }
-    else if(t.dataset.filtre){ etat.filtre = t.dataset.filtre; render(); }
+    else if(t.dataset.annul){ var d=etat.data.demandes.filter(function(x){return x.id===t.dataset.annul;})[0]; if(d&&d.statut==='en_attente'){ d.statut='annulee'; etat.flash='Demande annulée.'; save(); render(); } }
+    else if(t.dataset.filtre){ etat.filtre=t.dataset.filtre; render(); }
   });
-  document.getElementById('reset').addEventListener('click', function(){
+  document.getElementById('reset').addEventListener('click',function(){
     if(!confirm('Effacer les PLV et demandes enregistrées sur cet appareil ?')) return;
-    localStorage.removeItem(KEY); etat.data = seed(); save(); etat.tab = etat.role==='commercant'?'catalogue':'mes-plv'; render();
+    localStorage.removeItem(KEY); etat.data=seed(); save(); etat.tab=etat.role==='commercant'?'catalogue':'mes-plv'; etat.flash=''; etat.errDemande=null; render();
   });
   load(); render();
 })();
